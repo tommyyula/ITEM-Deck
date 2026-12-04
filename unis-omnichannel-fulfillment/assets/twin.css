@@ -1,0 +1,10 @@
+/* ============================================================
+   Closing slide backdrop (assets/twin.js): one still image behind
+   the closing copy. Only its opacity is animated, once, when the
+   slide opens: the compositor does that without the main thread,
+   and the hairlines are never resampled, so they do not shimmer.
+   ============================================================ */
+.twin-bg{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:0;display:block;pointer-events:none;user-select:none}
+.slide.on .twin-bg{animation:twinIn 1.4s var(--ease) both}
+@keyframes twinIn{from{opacity:0}}
+.twin-note{position:absolute;right:120px;top:934px;font-size:15px;color:var(--ink-4);font-variant-numeric:tabular-nums}

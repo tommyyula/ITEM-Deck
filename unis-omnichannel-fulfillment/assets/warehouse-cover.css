@@ -1,0 +1,489 @@
+.warehouse-view {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  background: #fff;
+  color: #1d1d1f;
+  font: 500 14px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+}
+.warehouse-plate, .warehouse-view canvas, .warehouse-scrim, .warehouse-labels { position: absolute; inset: 0; }
+.warehouse-plate {
+  background: #fff var(--warehouse-poster, url("warehouse-poster.webp?v=frame0")) center / cover no-repeat;
+  opacity: .59;
+}
+.warehouse-view canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.warehouse-view[data-warehouse="ready"] canvas { opacity: 1; }
+.warehouse-labels { visibility: hidden; }
+.warehouse-view[data-warehouse="ready"] .warehouse-labels { visibility: inherit; }
+.warehouse-scrim {
+  background:
+    linear-gradient(90deg, #fff 0%, #fff 28%, #fffffff0 37%, #ffffffb8 45%, #ffffff1f 61%, #fff0 73%),
+    linear-gradient(0deg, #fff 4%, #fffffff5 10%, #ffffff5c 21%, #fff0 33%),
+    linear-gradient(180deg, #fff 0%, #ffffff76 9%, #fff0 26%),
+    linear-gradient(270deg, #fff 0%, #ffffff3b 3%, #fff0 10%);
+}
+.warehouse-marker { position: absolute; left: 0; top: 0; width: 0; height: 0; color: #898989; }
+.warehouse-marker::before {
+  position: absolute;
+  content: "";
+  width: var(--wire);
+  height: 1px;
+  background: linear-gradient(90deg, #a3a3a361, currentColor);
+  transform-origin: left center;
+  transform: rotate(var(--angle));
+}
+.warehouse-marker::after {
+  position: absolute;
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #909090;
+  transform: translate(-50%, -43%);
+}
+.warehouse-pin {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 3px 8px;
+  border: 1px solid #dedede;
+  border-radius: 3px;
+  background: #ffffffd9;
+  color: #545454;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 620;
+}
+.warehouse-pin i {
+  color: #767676;
+  font: normal 500 .82em/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+/* The cover's original typography comes from the deck. Only its art spans the stage. */
+.s-cover .cv-flow { inset: 0; width: auto; height: auto; }
+.cv-flow .warehouse-pin { height: 28px; font-size: 15px; }
+
+/* The module pages use the same white scenic layer as the cover. */
+.warehouse-module[data-id="inbound"] { --warehouse-poster: url("warehouse-inbound-poster.webp?v=frame0"); }
+.warehouse-module[data-id="outhero"] { --warehouse-poster: url("warehouse-outbound-poster.webp?v=frame0"); }
+.warehouse-module .warehouse-plate { opacity: .73; }
+.warehouse-module .warehouse-scrim {
+  background:
+    linear-gradient(90deg, #fff 0%, #fff 24%, #fffffff4 31%, #ffffff85 42%, #fff0 58%),
+    linear-gradient(180deg, #fff 7%, #fffffff5 17%, #ffffff75 24%, #fff0 41%),
+    linear-gradient(0deg, #fff 5%, #ffffffc7 10%, #fff0 26%),
+    linear-gradient(270deg, #fff 0 1.4%, #ffffffea 3.6%, #ffffff75 7.2%, #ffffff26 11%, #fff0 17%);
+}
+.warehouse-module[data-id="outhero"] .warehouse-scrim {
+  background:
+    linear-gradient(270deg, #fff 0%, #fff 22%, #fffffff5 28%, #ffffffb8 38%, #fff0 51%),
+    linear-gradient(180deg, #fff 10%, #fffffff5 18%, #ffffff7a 27%, #fff0 44%),
+    linear-gradient(0deg, #fff 17%, #fffffff5 20%, #ffffff94 26%, #fff0 38%),
+    linear-gradient(90deg, #fff 0 1.4%, #ffffffdf 4%, #ffffff70 8%, #ffffff23 12%, #fff0 17%);
+}
+.slide.warehouse-module[data-page-role="module"] .hd { top: 133px; }
+.slide.warehouse-module[data-page-role="module"] .eyebrow { font-size: 63px; }
+.warehouse-module .eyebrow em.ov {
+  background: #fff;
+  border: 1px solid #dddde1;
+  border-radius: 5px;
+  color: #58585b;
+}
+.warehouse-module .warehouse-flow, .yard-detail .warehouse-flow {
+  position: absolute;
+  z-index: 2;
+  top: 300px;
+  left: 120px;
+  width: 448px;
+  display: grid;
+  gap: 5px;
+  padding: 0;
+  list-style: none;
+}
+.warehouse-module .warehouse-flow > li, .yard-detail .warehouse-flow > li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: start;
+  gap: 13px;
+  padding: 13px 0 12px;
+  border-top: 1px solid #e5e5e8;
+}
+.warehouse-step-number {
+  color: var(--brand);
+  padding-top: 4px;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.warehouse-flow h4 { margin: 0; font-size: 23px; line-height: 1.26; font-weight: 650; }
+.warehouse-flow p { margin-top: 4px; color: var(--ink-3); font-size: 18px; line-height: 1.42; }
+.warehouse-readout { position: absolute; z-index: 2; right: 120px; top: 295px; width: 525px; }
+.warehouse-readout .warehouse-flow { position: static; width: auto; gap: 1px; }
+.warehouse-readout .warehouse-flow > li { padding-block: 7px 8px; }
+.warehouse-module .warehouse-pin-number {
+  width: 34px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-color: #cecad3;
+  background: #fff;
+}
+.warehouse-module .warehouse-pin-number i {
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 650;
+}
+.warehouse-proof {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin: 16px 0 0 47px;
+}
+.warehouse-proof img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.warehouse-proof figcaption { max-width: 28ch; font-size: 14px; line-height: 1.45; color: var(--ink-3); text-wrap: pretty; }
+.warehouse-module .oh-kpi { z-index: 2; }
+
+/* The detail views share the outbound arrangement, with the model beneath the left side. */
+.warehouse-module[data-id="slotting"] { --warehouse-poster: url("warehouse-slotting-poster.webp?v=frame0"); }
+.warehouse-module[data-id="yard"] { --warehouse-poster: url("warehouse-yard-poster.webp?v=frame0"); }
+.warehouse-module[data-id="returns"] { --warehouse-poster: url("warehouse-returns-poster.webp?v=frame0"); }
+.warehouse-module:is([data-id="slotting"], [data-id="returns"]) .warehouse-plate { opacity: .88; }
+.warehouse-detail-panorama .warehouse-scrim {
+  background:
+    linear-gradient(270deg, #fff 0 21%, #ffffffef 27%, #ffffff80 37%, #fff0 51%),
+    linear-gradient(180deg, #fff 9%, #ffffffef 18%, #ffffff70 26%, #fff0 42%),
+    linear-gradient(0deg, #fff 6%, #ffffffd1 12%, #ffffff66 22%, #fff0 35%),
+    linear-gradient(90deg, #fff 0 1.4%, #ffffffdf 4%, #ffffff70 8%, #fff0 17%);
+}
+.warehouse-detail-panorama .warehouse-flow > li { padding-block: 11px; }
+.warehouse-detail-panorama .warehouse-flow p { line-height: 1.45; }
+.warehouse-side-note, .warehouse-addendum {
+  margin: 17px 0 0 47px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.warehouse-side-note > b { display: block; margin-bottom: 9px; color: var(--ink); font-size: 18px; font-weight: 650; }
+.warehouse-side-note p { margin-top: 8px; color: var(--brand-d); }
+.warehouse-addendum { padding-top: 11px; border-top: 1px solid var(--line); }
+.warehouse-demand-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 11px;
+  max-width: 330px;
+  margin-top: 7px;
+  font-size: 15px;
+}
+.warehouse-demand-row i { background: #efedf1; height: 5px; }
+.warehouse-demand-row em { display: block; height: 100%; background: #aa9cb9; }
+.warehouse-demand-row.win em { background: var(--brand); }
+.warehouse-checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 17px; padding: 0; list-style: none; }
+.warehouse-checklist li::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 8px;
+  vertical-align: 3px;
+  background: #a88bbe;
+}
+.warehouse-legend {
+  position: absolute;
+  z-index: 2;
+  left: 120px;
+  bottom: 127px;
+  display: flex;
+  align-items: center;
+  gap: 29px;
+  color: var(--ink-3);
+  font-size: 15px;
+}
+.warehouse-legend span { display: flex; align-items: center; gap: 8px; }
+.warehouse-legend b { color: var(--ink); font-weight: 650; margin-right: 3px; }
+.warehouse-legend i { width: 13px; height: 13px; border: 1px solid #cac7ce; background: var(--key); }
+
+.warehouse-module[data-id="cross-dock"] { --warehouse-poster: url("warehouse-cross-dock-poster.webp?v=frame0"); }
+.warehouse-module[data-id="cross-dock"] .warehouse-plate { opacity: .95; }
+.warehouse-module[data-id="cross-dock"] .warehouse-scrim {
+  background:
+    linear-gradient(270deg, #fff 0 31%, #ffffffd9 33%, #ffffff38 37%, #fff0 42%),
+    linear-gradient(180deg, #fff 0 23%, #ffffff96 29%, #fff0 37%),
+    linear-gradient(0deg, #fff 0 7%, #ffffffa6 10%, #fff0 16%),
+    linear-gradient(90deg, #fff 0 1.2%, #ffffffa0 3.5%, #fff0 9%);
+}
+[data-warehouse-view="cross-dock"] .warehouse-pin i { color: var(--brand); }
+.cross-dock-legend i { width: 24px; height: 0; border: 0; border-top: 2px solid var(--brand); }
+.cross-dock-legend span+span i { border-top: 2px dashed var(--ink-4); }
+
+/* The YMS detail pages pair one main exhibit with the relevant workflow. */
+.yard-feature {
+  position: absolute;
+  left: 120px;
+  top: 295px;
+  width: 1040px;
+}
+.yard-detail figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d9d7dc;
+  border-radius: 6px;
+}
+.yard-detail figcaption {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-3);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.yard-feature figcaption { padding-top: 16px; }
+.yard-detail figcaption b { color: var(--ink); font-size: 20px; font-weight: 650; }
+.yard-detail .warehouse-flow > li { padding-block: 13px; }
+.yard-camera {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin: 18px 0 0 47px;
+}
+.yard-camera figcaption b { font-size: 17px; }
+.yard-camera figcaption span { font-size: 15px; }
+/* Returns detail pages: a second, smaller RMS screen under the steps. */
+.returns-shot { display: grid; gap: 10px; margin: 20px 0 0 47px; }
+.returns-shot figcaption b { font-size: 17px; }
+.returns-shot figcaption span { font-size: 15px; }
+.returns-shot-compact img { width: 340px !important; }
+.yard-status-key, .yard-status-key span { display: flex; align-items: center; gap: 8px; }
+.yard-status-key { gap: 16px; }
+.yard-status-key i {
+  width: 12px;
+  height: 12px;
+  background: var(--key);
+  border: 1px solid #d2d2d7;
+}
+
+/* Parcel context stays readable below the pack line. */
+.warehouse-module[data-id="dtc"] {
+  --warehouse-poster: url("warehouse-parcel-poster.webp?v=frame0");
+}
+.warehouse-module[data-id="dtc"] > :not(.hd) {
+  --brand: #5a5a5a;
+  --brand-d: #424242;
+  --brand-50: #f3f3f3;
+}
+.warehouse-module[data-id="dtc"] .warehouse-plate { opacity: .91; }
+.warehouse-detail-panorama[data-id="dtc"] .warehouse-scrim {
+  background:
+    linear-gradient(270deg, #fff 0 31%, #ffffffed 34%, #fff0 43%),
+    linear-gradient(180deg, #fff 18%, #ffffffef 20%, #ffffff30 24%, #fff0 29%),
+    linear-gradient(0deg, #fff 32%, #ffffffea 35%, #ffffff49 40%, #fff0 45%),
+    linear-gradient(90deg, #fff 0 1.4%, #ffffffdf 4%, #ffffff70 8%, #fff0 17%);
+}
+[data-id="dtc"] .warehouse-proof figcaption { max-width: none; }
+[data-id="dtc"] .warehouse-proof figcaption b,
+[data-id="dtc"] .warehouse-proof figcaption span { display: block; }
+[data-id="dtc"] .warehouse-proof figcaption b { color: var(--ink); font-weight: 620; }
+[data-id="dtc"] .warehouse-proof figcaption span { margin-top: 4px; }
+/* Rate shop: a quiet spec sheet beneath the bench, hairlines only. */
+.warehouse-rate-example {
+  position: absolute;
+  z-index: 2;
+  left: 120px;
+  top: 744px;
+  width: 1015px;
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  gap: 64px;
+  color: var(--ink-3);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.warehouse-rate-example > div { position: relative; padding-top: 16px; border-top: 1px solid var(--ink); }
+.warehouse-rate-example h4 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+.warehouse-order::after {
+  position: absolute;
+  top: 62px;
+  right: -40px;
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink-4);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.warehouse-order dl { display: grid; margin: 0; }
+.warehouse-order dl div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.warehouse-order dt { color: var(--ink-3); }
+.warehouse-order dd { margin: 0; color: var(--ink); font-size: 16px; font-weight: 600; }
+.warehouse-quote {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr) 64px;
+  gap: 24px;
+  align-items: center;
+  min-height: 46px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+.warehouse-quote span { color: var(--ink-2); font-size: 16px; font-weight: 500; white-space: nowrap; }
+.warehouse-quote small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-4);
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.warehouse-quote i { height: 3px; background: var(--fill-2); border-radius: 2px; overflow: hidden; }
+.warehouse-quote em { display: block; height: 100%; background: #c4c4c9; border-radius: 2px; }
+.warehouse-quote.best span { color: var(--ink); font-weight: 650; }
+.warehouse-quote.best em { background: var(--ink); }
+.warehouse-quote.best b {
+  justify-self: end;
+  padding: 3px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .04em;
+}
+.warehouse-quotes > p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 550;
+}
+.warehouse-quotes > p::before { content: ""; width: 18px; height: 1px; background: var(--ink-3); }
+/* Carriers close the right column, aligned to the step list above. */
+.warehouse-carriers {
+  position: absolute;
+  z-index: 2;
+  right: 120px;
+  bottom: 111px;
+  width: 478px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 14px;
+  padding-top: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.warehouse-carriers b {
+  grid-column: 1 / -1;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.warehouse-carriers img {
+  justify-self: center;
+  width: 100%;
+  max-width: 62px;
+  height: 24px;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.3);
+  opacity: .82;
+}
+
+.warehouse-intro {
+  position: absolute;
+  left: 6.25%;
+  top: 26.85%;
+  z-index: 2;
+  width: 41.67%;
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+.warehouse-intro small { display: block; color: #6e6e73; font-size: .94vw; font-weight: 500; }
+.warehouse-intro h1 {
+  margin: 1.5625vw 0 0;
+  color: #1d1d1f;
+  font-size: 4.27vw;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+}
+.warehouse-intro h1 span {
+  display: block;
+  margin-top: 1.04vw;
+  color: #753bbd;
+  font-size: 2.396vw;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.warehouse-intro p {
+  max-width: 36.46vw;
+  margin: 1.875vw 0 0;
+  color: #6e6e73;
+  font-size: 1.25vw;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.warehouse-intro .warehouse-credit {
+  display: flex;
+  align-items: center;
+  gap: 1.04vw;
+  margin-top: 3.33vw;
+  color: #8e8e93;
+  font-size: .833vw;
+}
+.warehouse-credit img { height: 1.77vw; }
+.warehouse-credit .line { height: 1.15vw; width: 1px; background: #d2d2d7; }
+.warehouse-credit b { color: #48484a; font-weight: 500; }
+
+@media (max-width: 679px) {
+  .warehouse-film .warehouse-plate { background-size: auto 47%; background-position: 78% 22%; }
+  .warehouse-film .warehouse-scrim {
+    background:
+      linear-gradient(0deg, #fff 9%, #fffffff9 28%, #ffffff70 41%, #fff0 56%),
+      linear-gradient(180deg, #fff 3%, #fff0 20%);
+  }
+  .warehouse-film .warehouse-pin { height: 21px; padding: 2px 5px; font-size: 10px; gap: 4px; }
+  .warehouse-film .warehouse-intro { left: 6%; top: auto; bottom: 8%; width: 88%; }
+  .warehouse-intro small { font-size: 12px; }
+  .warehouse-intro h1 { margin-top: 12px; font-size: clamp(32px, 8.5vw, 52px); }
+  .warehouse-intro h1 span { margin-top: 10px; font-size: clamp(20px, 5.3vw, 31px); }
+  .warehouse-intro p { max-width: 28em; margin-top: 14px; font-size: 14px; }
+  .warehouse-intro .warehouse-credit { gap: 10px; margin-top: 21px; font-size: 10px; }
+  .warehouse-credit img { height: 19px; }
+  .warehouse-credit .line { height: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .warehouse-view canvas { transition: none; }
+}

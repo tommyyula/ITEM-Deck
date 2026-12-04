@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Omni Channel Fulfillment</title>
+  <link rel="stylesheet" href="assets/warehouse-cover.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #fff; }
+    .warehouse-film { position: relative; min-height: 100svh; }
+  </style>
+</head>
+<body>
+  <main class="warehouse-film">
+    <div class="warehouse-view" data-warehouse="loading">
+      <div class="warehouse-plate"><canvas aria-hidden="true"></canvas></div>
+      <div class="warehouse-scrim" aria-hidden="true"></div>
+      <div class="warehouse-labels"></div>
+    </div>
+    <header class="warehouse-intro">
+      <small>UNIS · Omni Channel Fulfillment</small>
+      <h1>Omni Channel fulfillment, end to end.<span>From receiving to delivery.</span></h1>
+      <p>Built for bulky consumer electronics and retail replenishment: inventory by channel, automated retailer compliance, scan-verified at every step, and real-time integration with your systems.</p>
+      <div class="warehouse-credit">
+        <img src="assets/item-logo-ink.svg" alt="item">
+        <span class="line" aria-hidden="true"></span>
+        <span><b>UNIS</b> Warehousing &amp; Fulfillment</span>
+        <span class="line" aria-hidden="true"></span>
+        <span>2026</span>
+      </div>
+    </header>
+  </main>
+  <script src="assets/warehouse-cover.js"></script>
+  <script>WarehouseCover.mount(document.querySelector('.warehouse-view')).show();</script>
+</body>
+</html>

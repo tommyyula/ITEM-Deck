@@ -1,0 +1,69 @@
+/* ============================================================
+   i18n — language toggle + EN-only layout overrides.
+   Everything except the toggle is scoped to html[lang=en],
+   so the Chinese deck renders exactly as before.
+   ============================================================ */
+
+/* ---------- toggle (sits in .pager after the overview button) ---------- */
+.navbtn.i18n-tg{width:auto;padding:0 13px;border-radius:20px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--ink-4)}
+.navbtn.i18n-tg span.on{color:var(--ink);font-weight:600}
+.navbtn.i18n-tg i{width:1px;height:12px;background:var(--line-2)}
+.navbtn.i18n-tg:hover span{color:#fff}
+.navbtn.i18n-tg:hover i{background:rgba(255,255,255,.35)}
+
+/* ---------- EN ---------- */
+/* English sub-labels that only repeat the (now English) label next to them */
+html[lang=en] .i18n-sub{display:none}
+
+/* outbound channel cards: longer titles — chip on its own row, wider mode column */
+html[lang=en] .chn .kt{flex-direction:column;align-items:flex-start;row-gap:10px}
+html[lang=en] .chn .kt .k{align-self:flex-start}
+html[lang=en] .chn dd.modes p{grid-template-columns:138px 1fr}
+
+/* network map: the order card sits near the panel edge — let its footer wrap instead of being clipped */
+html[lang=en] #scNet .badge.card:not(.gauge){min-width:0;max-width:182px;margin-top:10px}   /* the extra footer line grows it upward under pin 3 otherwise */
+html[lang=en] #scNet .badge.card:not(.gauge) .cf{white-space:normal;align-items:flex-start;line-height:1.4}
+
+/* overview band: slightly tighter chips in EN so 6 chips stay on one clean row */
+html[lang=en] .band{gap:8px}
+html[lang=en] .band .chip{padding:0 15px;font-size:15.5px;gap:8px}
+
+/* integration 10.1 & 10.2: keep dense bilingual architecture & console crisp in EN */
+html[lang=en] .ia-card{padding:10px 14px}
+html[lang=en] .ia-hub{padding:14px 16px}
+html[lang=en] .ia-sys p{font-size:12px;line-height:1.38}
+html[lang=en] .ia-pill p{font-size:11.5px;line-height:1.38}
+html[lang=en] .di-doc-l span{font-size:10px}
+html[lang=en] .di-ch-t b{font-size:11.5px}
+html[lang=en] .di-tbl{font-size:11px}
+
+/* slotting & replenishment: the English sub-labels repeat the translated ones */
+html[lang=en] .fp .zl.en,html[lang=en] .rpx .ey span{display:none}
+
+/* Presentation controls are available on the cover as well as the content slides. */
+.chrome-hide .chrome{opacity:1}
+.chrome-hide .chrome .brand{visibility:hidden}
+.chrome .pg{white-space:nowrap;color:var(--ink-2);font-weight:600}
+.deck-languages,#themeBtn{display:inline-flex;align-items:center;background:#fff;color:#37333f;border:1px solid #d5d1dc;border-radius:24px;min-height:38px;font-size:16px;font-weight:550}
+.deck-languages{padding:3px;gap:2px}
+.deck-languages button,#themeBtn{padding:6px 13px;white-space:nowrap}
+.deck-languages button{border-radius:18px}
+.deck-languages button[aria-pressed=true]{background:#62418a;color:#fff}
+.deck-languages button:focus-visible,#themeBtn:focus-visible{outline:3px solid #753bbd}
+html[lang=ja] .s-cover h1{font-size:72px;line-height:1.14}
+html[lang=ja] .i18n-sub{display:none}
+html[data-theme=night],html[data-theme=night] body,html[data-theme=night] #viewport{background:#15161a}
+html[data-theme=night] :is(#stage,dialog){filter:invert(.93) hue-rotate(180deg)}
+html[data-theme=night] :is(#stage,dialog) :is(img:not([src*="logo-ink"]),video,.warehouse-plate,.page-picker-preview){filter:invert(1) hue-rotate(180deg)}
+@media(max-width:800px){
+  .chrome.mobile-chrome{position:fixed;inset:auto 0 0;height:auto;padding:5px 6px max(5px,env(safe-area-inset-bottom));justify-content:center;background:#fff}
+  .mobile-chrome .brand{display:none}
+  .mobile-chrome .pager{gap:3px}
+  .mobile-chrome .navbtn,.mobile-chrome #themeBtn,.mobile-chrome .deck-languages button{min-height:34px}
+  .mobile-chrome .navbtn{width:28px;height:34px}
+  .mobile-chrome .pg{min-width:46px;font-size:12px}
+  .mobile-chrome #pgs{font-size:10px}
+  .mobile-chrome .deck-languages,.mobile-chrome #themeBtn{font-size:12px}
+  .mobile-chrome .deck-languages button,.mobile-chrome #themeBtn{padding:4px 6px}
+  html[data-theme=night] .mobile-chrome{filter:invert(.93) hue-rotate(180deg)}
+}
