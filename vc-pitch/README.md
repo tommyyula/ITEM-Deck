@@ -4,25 +4,27 @@ December 2026 · Proposed June 2027 financing
 
 | Material | Reading guide | PDF |
 | --- | --- | --- |
-| Full presentation · 46 slides | Slides 1–6 introduce the investment case, accounts and revenue. Slides 7–22 show how a decision is authorized, verified and reused in another setting. Slides 23–36 cover buyers, competition, economics, distribution and team. Slides 37–46 cover the proposed financing and its assumptions. | [Full pitch](full/ITEM-VC-Pitch-Full.pdf) |
-| Partner briefing · 20 slides | Designed for a first meeting. Slides 3–5 connect the operating problem to the product and named accounts. Slides 12–18 cover recurring fees, distribution, revenue, activation, team and the proposed round. | [Brief pitch](brief/ITEM-VC-Pitch-Brief.pdf) |
-| Investor memo · one page | A forwardable investment case, including concentration, deployment economics and the evidence needed to underwrite the proposed price. | [English](memo/ITEM-Investor-Memo.pdf) · [中文](memo/ITEM-Investor-Memo-ZH.pdf) |
+| Full presentation · 49 slides | The gate example and customer evidence introduce the thesis. Detailed exhibits cover the technology, deployment economics, risks, financing assumptions and valuation. | [Full pitch](full/ITEM-VC-Pitch-Full.pdf) |
+| Partner briefing · 20 slides | First investor meeting. Follow one physical decision, see where customers use the product, then examine expansion, the team and the economics. | [Partner briefing](brief/ITEM-VC-Pitch-Brief.pdf) |
+| Investor memo · one page | Forwardable summary of customer evidence, team, revenue concentration, activation targets and proposed terms. | [English](memo/ITEM-Investor-Memo.pdf) · [中文](memo/ITEM-Investor-Memo-ZH.pdf) |
 
-[Download the interactive editions](ITEM-Interactive-Investor-Materials.zip). Unzip and open `brief/index.html` for the first meeting, `full/index.html` for the full pitch or `memo/index.html` for the single-page memo. Each HTML file works offline in English, Chinese and Japanese.
+[Download the interactive editions](ITEM-Interactive-Investor-Materials.zip). Unzip and open `brief/index.html`, `full/index.html` or `memo/index.html`. Each HTML file includes its visual assets and supports English, Chinese and Japanese.
 
-![Four pages from the full pitch](presentation-preview.jpg)
+![Four opening slides from the investor briefing](presentation-preview.jpg)
 
-### Exhibits to explore
+### Opening sequence in both presentations
 
-| Full pitch | What the exhibit shows |
+| Slide | Investment question |
 | --- | --- |
-| Slides 8–11 · Physical decision | A visible trailer ID is a hypothesis. Follow the observation through entity grounding, delegated authority and a separate crossing receipt. |
-| Slides 14–17 · Repeatable deployment | Inspect the five runtime layers, the implementation evidence, and what a second team can reuse or must configure at a sister site. |
-| Slides 18–22 · The scope of the platform | An aisle blockage or late truck changes the work available to people and robots. Five proposed adjacent-sector pilots each have a measurable acceptance criterion. |
-| Slides 37 and 41 · Financing dependency | The June scenario distinguishes live, deploying and booked recurring fees. Test how much of the pending pool must activate by the December target, then compare that hurdle with the proposed use of proceeds. |
+| 2 | A carrier has a valid appointment and the truck is at the gate. What should an operator do when the shipment still has a warehouse hold? |
+| 3 | How do records and camera evidence become a policy decision, an authorized action and a verifiable outcome? |
+| 4 | What work is ITEM doing for UNIS, Cubework, Lenovo, Samsung and Hyundai Glovis, and how far along is each engagement? |
+| 5 | How could the same decision process serve other sectors, and what measurable result would justify a pilot? |
 
 ### Basis of presentation
 
-The December 2026 management pitch supplies the proposed financing, live ARR targets and customer stages. The customer contract schedule supplies estimated 2026 period revenue and the 2027 existing-contract projection. General-ledger reconciliation and non-US currency checks are pending. June deployment and booked amounts are incremental management assumptions at the target closing date. Proposed usage rates and expansion scenarios describe the business model.
+Customer stages, proposed terms and ARR milestones reflect ITEM's December 2026 management materials. The customer contract schedule supplies the 2026 estimated period revenue and 2027 existing-contract forecast. General-ledger reconciliation and non-US currency checks are pending. The additional June deploying and booked amounts are scenario assumptions at the target closing date. Adjacent-sector workflows are pilot opportunities.
+
+The presentations incorporate management's team update. Jeff Davidson's public profile provides background on his Domo experience. [Professional profile](https://www.linkedin.com/in/jeffhdavidson/)
 
 Market and competitive context draws on [Fortune Business Insights](https://www.fortunebusinessinsights.com/artificial-intelligence-supply-chain-market-118270), [Manhattan Active Warehouse Management](https://www.manh.com/solutions/supply-chain-management-software/activewarehouse) and [Palantir Foundry action submission criteria](https://www.palantir.com/docs/foundry/action-types/submission-criteria/).
