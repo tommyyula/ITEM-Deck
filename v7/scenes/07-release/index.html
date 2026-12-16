@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ITEM · 07 · Payment to release</title>
+<link rel="stylesheet" href="upstream/receipt.css"><link rel="stylesheet" href="release.css">
+<main><div id="release"></div><details id="payment-input" open><summary id="payment-label">Payment evidence · continue scene 05</summary><div id="payment"></div></details></main>
+<script src="upstream/receipt.js"></script><script src="release.js"></script><script>
+const releaseScene = ITEMRelease.mount(document.querySelector('#release'));
+const paymentRoot = document.querySelector('#payment');
+paymentRoot.addEventListener('receipt:result', e => releaseScene.setPayment(e.detail));
+const paymentScene = ITEMReceipt.mount(paymentRoot);
+document.querySelector('#release').addEventListener('release:language', e => {
+  document.documentElement.lang = e.detail;
+  paymentRoot.querySelector('[data-lang="'+e.detail+'"]').click();
+  document.querySelector('#payment-label').textContent = {
+    en:'Payment evidence · continue scene 05', zh:'付款证据 · 延续场景05', ja:'支払証拠・シーン05の続き'
+  }[e.detail];
+});
+</script></html>
