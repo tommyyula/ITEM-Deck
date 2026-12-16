@@ -26,6 +26,33 @@ const { chromium } = require('playwright');
     await text('.v-primary', /test environment/);
     await text('.v-boundary', /No complete complaint attribution/);
 
+    // Timed updates preserve user ledger choices and keyboard continuation in both views.
+    for (const language of ['en','zh','ja']) {
+      for (const mode of ['brief','full']) {
+        await page.locator(`[data-language="${language}"]`).click();
+        await page.locator(`[data-mode="${mode}"]`).click();
+        await button('replay').click();
+        await page.locator('summary').focus();
+        if (mode === 'brief') await page.keyboard.press('Enter');
+        assert.equal(await page.locator('[data-ledger]').evaluate(node => node.open), true);
+        await page.waitForTimeout(2800); await step(2);
+        assert.equal(await page.locator('[data-ledger]').evaluate(node => node.open), true);
+        assert.equal(await page.locator('summary').evaluate(node => node === document.activeElement), true);
+        await page.keyboard.press('Enter');
+        assert.equal(await page.locator('[data-ledger]').evaluate(node => node.open), false);
+        await page.waitForTimeout(2800); await step(3);
+        assert.equal(await page.locator('[data-ledger]').evaluate(node => node.open), false);
+        assert.equal(await page.locator('summary').evaluate(node => node === document.activeElement), true);
+        await page.keyboard.press('Space');
+        assert.equal(await page.locator('[data-ledger]').evaluate(node => node.open), true);
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await button('reduce').evaluate(node => node === document.activeElement), true);
+        await button('pause').click();
+      }
+    }
+    await page.locator('[data-language="en"]').click();
+    await page.locator('[data-mode="brief"]').click();
+
     // Native keyboard language controls survive rerender and restore focus.
     await page.locator('[data-language="zh"]').focus();
     await page.keyboard.press('Enter');
@@ -154,10 +181,12 @@ const { chromium } = require('playwright');
     });
     assert.equal(await embed.locator('#embed').getAttribute('lang'), 'ja');
     assert.equal(await embed.locator('#embed .v-table article').count(), 5);
+    await embed.locator('[data-action="play"]').click();
     await embed.evaluate(() => window.embedded.destroy());
+    await embed.waitForTimeout(2800);
     assert.equal(await embed.locator('#embed').innerHTML(), '');
     assert.deepEqual(errors, []); assert.deepEqual(external, []);
-    console.log('PASS: offline Chromium; both traces; invalidation; production block; 3 languages; 5 scopes; keyboard; playback; reduced motion; mobile; print; embedding cleanup. External requests: 0. Page errors: 0.');
+    console.log('PASS: offline Chromium; both traces; invalidation; production block; 3 languages; 5 scopes; keyboard ledger retention in 3 languages and both views; playback; reduced motion; mobile; print; embedding cleanup. External requests: 0. Page errors: 0.');
     await context.close();
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

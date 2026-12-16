@@ -117,7 +117,14 @@
     const map = () => state.id === 'genesys'
       ? '<span>CALL-DEMO-01</span><i>→</i><span>TYPE-B</span><i>→</i><span>TYPE-C</span><i>→</i><span>TYPE-D</span>'
       : '<span>PAYMENT-DEMO-01</span><i>→</i><span>LINK-DEMO</span><i>→</i><span>DOC-DEMO-01</span>';
-    function render(focusKey) {
+    function render(focusKey, ledgerOpen = host.querySelector('[data-ledger]')?.open ?? state.mode === 'full') {
+      const focused = document.activeElement;
+      if (!focusKey && host.contains(focused)) {
+        const key = ['action','language','mode','connection','trace'].find(name => focused.dataset[name]);
+        focusKey = key ? `[data-${key}="${focused.dataset[key]}"]`
+          : focused.matches('[data-condition]') ? '[data-condition]'
+          : focused.matches('summary') ? '[data-ledger] > summary' : undefined;
+      }
       const item = selected();
       const hasDemo = Boolean(walkthrough[state.id]);
       const invalid = state.env !== 'test' || state.stale;
@@ -149,20 +156,17 @@
           <button data-action="reduce" aria-pressed="${state.reduced}">${c('reduce')}</button>
         </section>
         <div class="v-grid"><section class="v-card">${detail(item,'first')}</section><section class="v-card">${detail(item,'expand')}</section></div>
-        <details data-ledger ${state.mode === 'full' ? 'open' : ''}><summary>${c('ledger')}</summary><p class="v-meta">${c('sourceNote')}</p><div class="v-table">${connections.map(entry => `<article><div><h3>${entry.name}</h3><span class="v-badge">${t(entry.status)}</span></div><div>${['scope','source','limit','first','expand'].map(key => detail(entry,key)).join('')}</div></article>`).join('')}</div></details>
+        <details data-ledger ${ledgerOpen ? 'open' : ''}><summary>${c('ledger')}</summary><p class="v-meta">${c('sourceNote')}</p><div class="v-table">${connections.map(entry => `<article><div><h3>${entry.name}</h3><span class="v-badge">${t(entry.status)}</span></div><div>${['scope','source','limit','first','expand'].map(key => detail(entry,key)).join('')}</div></article>`).join('')}</div></details>
         <footer><p>${c('maturity')}</p><p>${c('sourceNote')}</p><p>${c('offline')}</p></footer>`;
       if (focusKey) {
         const target = host.querySelector(focusKey);
-        (target?.disabled ? host.querySelector('[data-action="replay"]') : target)?.focus();
+        (target?.disabled ? host.querySelector('[data-action="replay"]') : target)?.focus({ preventScroll:true });
       }
     }
     function advance() {
       if (state.step < 3) state.step++;
       if (state.step === 3) stop();
-      // Preserve a focused control during timed updates.
-      const focused = document.activeElement;
-      const key = host.contains(focused) && ['action','language','mode','connection','trace'].find(name => focused.dataset[name]);
-      render(key ? `[data-${key}="${focused.dataset[key]}"]` : focused?.matches('[data-condition]') ? '[data-condition]' : undefined);
+      render();
     }
     function play() {
       if (state.reduced || state.env !== 'test' || state.stale || state.step === 3) return;
@@ -191,7 +195,7 @@
         if (action === 'reduce') { stop(); state.reduced = !state.reduced; }
         if (action === 'print') { stop(); global.print(); return; }
       }
-      render(focusKey);
+      render(focusKey, button.dataset.mode ? state.mode === 'full' : undefined);
     }
     function change(event) {
       if (!event.target.matches('[data-condition]')) return;

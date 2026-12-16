@@ -37,8 +37,10 @@ No action API exists.
 Changing the connector or environment clears the displayed simulation and
 invalidates its result. Replay restarts only in test scope. Production requests
 remain blocked. Playback is opt-in and advances every 2.6 seconds. Pause, previous,
-next and replay are native buttons. Reduced motion disables timed playback and
-retains manual stepping; the OS preference is respected on load and on change.
+next and replay are native buttons. Timed updates preserve the ledger's open or
+closed state and keyboard focus. Switching views resets the ledger to that
+view's default. Reduced motion disables timed playback and retains manual
+stepping; the OS preference is respected on load and on change.
 
 ## Browser regression
 
@@ -56,9 +58,10 @@ instead of Playwright's bundled Chromium.
 
 The test opens the actual file URL in offline Chromium, operates the UI,
 checks condition invalidation and production blocking, exercises both traces,
-all languages, keyboard controls, pause/replay, reduced motion, responsive
-layout, embedding cleanup and print. It rejects external requests and browser
-errors. Optional `VENDORS_ARTIFACT_DIR` stores a synthetic screenshot and print
+all languages, keyboard continuation with the ledger open and closed during
+automatic advancement in both views, pause/replay, reduced motion, responsive
+layout, cleanup during active playback, and print. It rejects external requests
+and browser errors. Optional `VENDORS_ARTIFACT_DIR` stores a synthetic screenshot and print
 PDF outside the scene; those are verification output, not primary evidence.
 
 Manual walkthrough: open the file offline, trace one call, replay and step to
