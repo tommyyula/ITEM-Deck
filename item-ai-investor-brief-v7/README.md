@@ -33,10 +33,10 @@ BRIEF_ARTIFACTS=./brief-evidence NODE_PATH=/path/to/node_modules node item-ai-in
 git diff --check
 ```
 
-The test copies only the HTML into an isolated directory and opens it using `file://` with the browser context offline. It checks all nine actual embedded previews, all three languages, cross-frame language updates, preserved return assumptions, model-derived thresholds, real timed playback/pause/replay, keyboard activation/navigation, reduced motion, 375px mobile overflow in the shell and every scene, three A4 PDFs, retell download, and zero HTTP requests or JavaScript errors. It records browser artifacts outside the source when `BRIEF_ARTIFACTS` is set.
+The test copies only the HTML into an isolated directory and opens it using `file://` with the browser context offline. It checks all nine actual embedded previews, all three languages, cross-frame language updates, preserved return assumptions, model-derived thresholds, real timed playback/pause/replay, keyboard activation/navigation, reduced motion, 375px and 390px mobile overflow across all languages and sections in the shell and every scene, three A4 PDFs, retell download, and zero HTTP requests or JavaScript errors. It records browser artifacts outside the source when `BRIEF_ARTIFACTS` is set.
 
 ## Verification result and limits
 
 Local Chrome checks passed. Three language PDFs each contain 14 pages. Desktop, mobile and return-page print renders were visually inspected. A 1920 × 1080 viewport is the projection proxy; no physical projector or printer has been tested. Other browser engines and assistive-technology combinations have not been tested. First-reader timing and comprehension remain untested.
 
-One integration repair round fixed numeric scene IDs used as CSS selectors. Browser setup corrections selected installed Chrome and resolved the artifact path before opening the file. No claim of upstream product defects is made. Full-deck assembly, independent review of this head, CI and owner acceptance are separate remaining checks.
+Two distinct integration repairs fixed numeric scene IDs used as CSS selectors and the navigation select’s intrinsic mobile width. The latter reproduced the reported 390px viewport / 417px document width; the select now respects available width. Browser setup corrections selected installed Chrome and resolved the artifact path before opening the file. No claim of upstream product defects is made. Full-deck assembly, independent review of this head, CI and owner acceptance are separate remaining checks.
