@@ -1,0 +1,295 @@
+:root {
+  color-scheme: light;
+  --ink: #281342;
+  --purple: #6126a1;
+  --light: #f2eafb;
+  --line: #c3acd9;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    20px/1.55 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 1160px;
+  margin: auto;
+  padding: 36px;
+}
+header,
+.toolbar,
+nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 22px;
+}
+.brand {
+  font-size: 30px;
+  font-weight: 900;
+}
+.brand span {
+  font-size: 16px;
+  margin-left: 18px;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  background: white;
+  border: 2px solid var(--purple);
+  border-radius: 6px;
+  color: var(--ink);
+  padding: 9px 15px;
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  background: var(--purple);
+  color: white;
+}
+button:hover {
+  background: var(--light);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 4px solid #b14b00;
+  outline-offset: 4px;
+}
+.eyebrow {
+  font-weight: 750;
+  color: var(--purple);
+  margin-top: 40px;
+}
+h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.1;
+  max-width: 1000px;
+  margin: 15px 0;
+}
+h2 {
+  font-size: 28px;
+}
+.intro {
+  max-width: 850px;
+}
+.premises {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 28px 0;
+  gap: 16px;
+}
+.premises article {
+  border-top: 5px solid var(--purple);
+  padding: 20px;
+  background: var(--light);
+}
+strong {
+  display: block;
+  font-size: 42px;
+}
+small {
+  display: block;
+  font-size: 16px;
+}
+.calculator {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  border: 2px solid var(--purple);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.calculator > div {
+  padding: 28px;
+}
+.answer {
+  background: var(--ink);
+  color: white;
+}
+output {
+  font-size: 64px;
+  font-weight: 850;
+  line-height: 1.15;
+}
+.inputline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+input[type="number"] {
+  width: 160px;
+  padding: 10px;
+  color: var(--ink);
+  border: 2px solid var(--purple);
+}
+input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 25px 0;
+  accent-color: var(--purple);
+}
+#input-help {
+  font-size: 17px;
+}
+#error {
+  color: #9d190e;
+  font-weight: 700;
+  min-height: 1.5em;
+}
+.meter {
+  height: 16px;
+  border: 1px solid white;
+  background: #655375;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#fill {
+  height: 100%;
+  background: #e1c2ff;
+}
+.assumption-note {
+  border-left: 5px solid var(--purple);
+  padding: 15px;
+  background: var(--light);
+}
+.walkthrough,
+#diligence {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+#step {
+  min-height: 90px;
+}
+footer {
+  font-size: 16px;
+  padding-top: 20px;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  main {
+    padding: 20px;
+  }
+  .premises,
+  .calculator {
+    grid-template-columns: 1fr;
+  }
+  .premises article {
+    padding: 15px;
+  }
+  strong {
+    font-size: 32px;
+  }
+  output {
+    font-size: 50px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  body {
+    font-size: 13pt;
+  }
+  main {
+    padding: 0;
+    max-width: none;
+  }
+  nav,
+  .toolbar,
+  input,
+  button,
+  .inputline,
+  #input-help,
+  #error {
+    display: none !important;
+  }
+  .calculator,
+  .premises {
+    break-inside: avoid;
+  }
+  .answer {
+    background: white;
+    color: #281342;
+  }
+  output {
+    font-size: 32pt;
+  }
+  .meter {
+    display: none;
+  }
+  #diligence[hidden] {
+    display: block !important;
+  }
+  h1 {
+    font-size: 30pt;
+  }
+  .calculator > div {
+    padding: 14px;
+  }
+  footer {
+    font-size: 10pt;
+  }
+}
+@page {
+  size: A4;
+  margin: 14mm;
+}
+@media print {
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .walkthrough {
+    break-inside: avoid;
+  }
+  #step {
+    min-height: 0;
+  }
+  footer {
+    break-inside: avoid;
+  }
+}
+@media print {
+  .calculator {
+    display: block;
+  }
+  .calculator > div:first-child {
+    display: none;
+  }
+  .calculator p {
+    margin: 8px 0;
+  }
+  .assumption-note {
+    break-inside: avoid;
+  }
+  h2 {
+    font-size: 18pt;
+  }
+  h3 {
+    font-size: 14pt;
+  }
+  .eyebrow {
+    margin-top: 18px;
+  }
+}

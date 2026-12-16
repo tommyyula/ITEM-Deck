@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ITEM · ARR activation</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="model.js"></script>
+    <script defer src="scene.js"></script>
+  </head>
+  <body>
+    <main id="activation-scene">
+      <header>
+        <span class="brand">ITEM <span>08 / 2027</span></span>
+        <nav aria-label="Language">
+          <button data-lang="en" aria-pressed="true">English</button
+          ><button data-lang="zh" aria-pressed="false">中文</button
+          ><button data-lang="ja" aria-pressed="false">日本語</button>
+        </nav>
+      </header>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="title"></h1>
+      <p class="intro" data-t="intro"></p>
+      <div class="toolbar">
+        <button id="brief" aria-pressed="true" data-t="brief"></button
+        ><button id="detail" aria-pressed="false" data-t="detail"></button>
+      </div>
+      <section class="premises" aria-label="Scenario assumptions">
+        <article>
+          <span data-t="june"></span><strong>$15M</strong
+          ><small data-t="targetLabel"></small>
+        </article>
+        <article>
+          <span data-t="implementing"></span><strong>$7M</strong
+          ><small data-t="assumed"></small>
+        </article>
+        <article>
+          <span data-t="signed"></span><strong>$10M</strong
+          ><small data-t="assumed"></small>
+        </article>
+      </section>
+      <section class="calculator">
+        <div>
+          <h2 data-t="try"></h2>
+          <label for="amount" data-t="amount"></label>
+          <div class="inputline">
+            <input
+              id="amount"
+              type="number"
+              min="0"
+              max="17"
+              step="any"
+              value="15"
+              aria-describedby="input-help error"
+            /><span>USD M</span>
+          </div>
+          <p id="input-help" data-t="help"></p>
+          <input
+            id="slider"
+            type="range"
+            min="0"
+            max="17"
+            step="0.1"
+            value="15"
+            aria-label="Activation, USD millions"
+          /><button id="reset" data-t="reset"></button>
+          <p id="error" role="alert"></p>
+        </div>
+        <div class="answer" aria-live="polite" aria-atomic="true">
+          <p data-t="yearEnd"></p>
+          <output id="year-end"></output>
+          <p id="equation"></p>
+          <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+          <p id="result"></p>
+          <p id="remaining"></p>
+          <p id="gap"></p>
+          <small data-t="calculated"></small>
+        </div>
+      </section>
+      <p class="assumption-note" data-t="conditions"></p>
+      <section class="walkthrough">
+        <h2 data-t="walk"></h2>
+        <div class="toolbar">
+          <button id="play" data-t="play"></button
+          ><button id="pause" data-t="pause"></button
+          ><button id="replay" data-t="replay"></button
+          ><button id="next" data-t="next"></button>
+        </div>
+        <p id="step" aria-live="polite"></p>
+      </section>
+      <section>
+        <h2 data-t="definitionTitle"></h2>
+        <p data-t="definition"></p>
+      </section>
+      <section id="diligence" hidden>
+        <h3 data-t="separateTitle"></h3>
+        <ul>
+          <li data-t="period"></li>
+          <li data-t="opportunities"></li>
+          <li data-t="devices"></li>
+        </ul>
+        <h3 data-t="gateTitle"></h3>
+        <p data-t="gate"></p>
+      </section>
+      <footer>
+        <p data-t="source"></p>
+        <p data-t="boundary"></p>
+        <p data-t="offline"></p>
+      </footer>
+      <noscript
+        >This scenario needs JavaScript to recalculate. Illustrative
+        assumptions: June $15M + activation $15M = December $30M. Pending pool
+        $17M; conversion 88.2%; remaining $2M. No churn, overlap or other
+        additions. Not verified ARR.</noscript
+      >
+    </main>
+  </body>
+</html>
