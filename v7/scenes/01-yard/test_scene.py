@@ -1,0 +1,75 @@
+"""Offline browser behavior checks. Run with Python having playwright installed."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+HERE = Path(__file__).resolve().parent
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    context = browser.new_context(offline=True, viewport={"width":1280,"height":1000})
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto((HERE / 'index.html').as_uri())
+    assert page.locator('main').get_attribute('lang') == 'en'
+    page.locator('[data-step="1"]').click()
+    assert 'Inside yard' in page.locator('.records article').nth(2).inner_text()
+    assert 'Retained' in page.locator('.records article').nth(3).inner_text()
+    page.screenshot(path=str(HERE / 'reconstruction.png'), full_page=True)
+    page.locator('[data-step="2"]').click()
+    assert 'unverified' in page.locator('#yard-result').inner_text()
+    page.locator('[data-key="containerProof"]').check()
+    assert 'WMS' in page.locator('#yard-result').inner_text()
+    assert 'Auditor A verified' in page.locator('#trace').inner_text()
+    page.locator('[data-step="1"]').click()
+    assert not page.locator('[data-key="containerProof"]').is_checked()
+    assert 'No publication' in page.locator('#trace').inner_text()
+    page.locator('#evaluate').click()
+    assert 'CLOSED' in page.locator('#rule-result').inner_text()
+    page.locator('[data-key="booking"]').uncheck()
+    assert 'invalidated' in page.locator('#rule-result').inner_text()
+    page.locator('[data-key="booking"]').check()
+    page.locator('[data-key="hold"]').uncheck()
+    page.locator('#evaluate').click()
+    assert 'CLOSED' in page.locator('#rule-result').inner_text()
+    page.locator('[data-key="auth"]').check()
+    page.locator('#evaluate').click()
+    assert 'unconfirmed' in page.locator('#rule-result').inner_text()
+    page.screenshot(path=str(HERE / 'simulation.png'), full_page=True)
+    page.locator('[data-key="receipt"]').check()
+    page.locator('#evaluate').click()
+    assert 'Passage confirmed' in page.locator('#rule-result').inner_text()
+    page.locator('[data-step="2"]').click()
+    assert page.locator('[data-key="receipt"]').is_checked()
+    page.locator('[data-key="hold"]').check()
+    assert not page.locator('[data-key="receipt"]').is_checked()
+    assert 'invalidated' in page.locator('#rule-result').inner_text()
+    for lang, title in [('zh','车头'),('ja','トラクター'),('en','tractor')]:
+        page.locator('#language').select_option(lang)
+        assert title in page.locator('h1').inner_text()
+        assert page.locator('#language').evaluate('(e)=>e===document.activeElement')
+        page.locator('#replay').focus()
+        page.keyboard.press('Enter')
+        assert page.locator('[data-step="0"]').get_attribute('aria-pressed') == 'true'
+        page.locator('#next').focus()
+        page.keyboard.press('Enter')
+        assert page.locator('[data-step="1"]').get_attribute('aria-pressed') == 'true'
+    page.locator('#replay').click()
+    page.locator('#play').click()
+    page.wait_for_timeout(2400)
+    page.locator('#play').click()
+    paused = page.locator('h2').first.inner_text()
+    page.wait_for_timeout(2400)
+    assert page.locator('h2').first.inner_text() == paused
+    page.emulate_media(reduced_motion='reduce')
+    expect(page.locator('#play')).to_be_disabled()
+    assert page.locator('.object').first.evaluate('(e)=>getComputedStyle(e).transitionDuration') == '0s'
+    page.emulate_media(media='print')
+    assert page.locator('footer').is_visible()
+    assert page.locator('#yard-result').is_visible()
+    page.pdf(path=str(HERE / 'print.pdf'), format='A4')
+    page.emulate_media(media='screen')
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert not errors, errors
+    browser.close()
+    print('PASS: offline reconstruction, evidence invalidation, pickup gating, EN/ZH/JA, keyboard, pause/reset, reduced motion, print, mobile; no JS errors')
