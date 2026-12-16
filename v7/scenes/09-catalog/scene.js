@@ -86,11 +86,16 @@
       step = Math.min(step + 1, 3); if (step === 3) stop(); render();
     }
     function manual(action) {
+      const control = $(action);
+      const hadFocus = document.activeElement === control;
       stop();
       if (action === 'save') step = 1;
       if (action === 'fail') step = 2;
       if (action === 'publish') step = 3;
       act(action);
+      if (hadFocus && control.disabled) {
+        $(action === 'validate' ? 'fail' : 'query').focus();
+      }
     }
     $('language').onchange = event => { lang = event.target.value; render(); };
     $('view').onchange = event => { view = event.target.value; render(); };
