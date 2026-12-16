@@ -78,14 +78,14 @@
 
   function mount(root, options = {}) {
     let lang = Object.hasOwn(copy, options.lang) ? options.lang : 'en';
-    let step = 0, stopped = false, invalidated = false, timer = null;
+    let step = 0, stopped = false, invalidated = false, timer = null, destroyed = false;
     let conditions = { identity: false, order: true, access: true, paid: false };
     const motion = global.matchMedia('(prefers-reduced-motion: reduce)');
     root.classList.add('receipt-scene');
     const t = () => copy[lang];
     const money = cents => new Intl.NumberFormat({ en: 'en-US', zh: 'zh-CN', ja: 'ja-JP' }[lang], { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(cents / 100);
     function getResult() {
-      if (step !== 4 || stopped) return null;
+      if (destroyed || step !== 4 || stopped) return null;
       const result = calculate(conditions.paid);
       return { version: 1, evidence: 'composite-simulation', customerId: 'C-001', orderId: 'SO-DEMO-05', currency: 'USD', receiptCents: result.receiptCents, openCents: result.openCents, paymentStatus: result.openCents === 0 ? 'paid' : 'outstanding', shipmentDecision: null };
     }
@@ -156,8 +156,8 @@
     root.addEventListener('change', change);
     root.addEventListener('keydown', keydown);
     motion.addEventListener('change', onMotion);
-    render();
-    return { getResult, destroy() { pause(); root.removeEventListener('click', click); root.removeEventListener('change', change); root.removeEventListener('keydown', keydown); motion.removeEventListener('change', onMotion); root.replaceChildren(); } };
+    render(); notify();
+    return { getResult, destroy() { if (destroyed) return; destroyed = true; step = 0; pause(); root.removeEventListener('click', click); root.removeEventListener('change', change); root.removeEventListener('keydown', keydown); motion.removeEventListener('change', onMotion); root.replaceChildren(); notify(); } };
   }
   global.ITEMReceipt = Object.freeze({ mount });
 })(window);

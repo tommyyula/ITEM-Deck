@@ -96,6 +96,23 @@ const fs = require('node:fs/promises');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (artifactDir) await page.screenshot({ path: path.join(artifactDir, `receipt-mobile-${lang}.png`), fullPage: true });
     }
+    for (const width of [320, 360]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.locator('#receipt-lang-zh').click();
+      for (const paid of [true, false]) {
+        await change('paid', paid); await finish();
+        await open(paid ? 0 : 100000);
+        const bounds = await page.locator('table').evaluate(table => {
+          const box = table.getBoundingClientRect();
+          const panel = table.closest('.panel').getBoundingClientRect();
+          return { pageFits: document.documentElement.scrollWidth <= innerWidth,
+            tableFits: box.left >= panel.left && box.right <= panel.right,
+            cellsFit: [...table.querySelectorAll('th, td')].every(cell => cell.scrollWidth <= cell.clientWidth) };
+        });
+        assert.deepEqual(bounds, { pageFits: true, tableFits: true, cellsFit: true });
+      }
+      if (artifactDir) await page.screenshot({ path: path.join(artifactDir, `receipt-zh-${width}.png`), fullPage: true });
+    }
     assert.deepEqual(errors, []); assert.deepEqual(requests, []);
 
     // Exercise the reusable controller and invalidation event in an isolated host.
@@ -117,8 +134,30 @@ const fs = require('node:fs/promises');
     assert.equal(await host.evaluate(() => events.at(-1)), null);
     for (let i = 0; i < 4; i++) await host.locator('#receipt-next').click();
     assert.equal(await host.evaluate(() => controller.getResult().openCents), 0);
+    assert.equal(await host.evaluate(() => events[0]), null);
     await host.evaluate(() => controller.destroy());
     assert.equal(await host.locator('#host').textContent(), '');
+    assert.equal(await host.evaluate(() => controller.getResult()), null);
+    assert.equal(await host.evaluate(() => events.at(-1)), null);
+    const afterDestroy = await host.evaluate(() => events.length);
+    await host.evaluate(() => { window.newController = ITEMReceipt.mount(document.querySelector('#host')); });
+    assert.equal(await host.evaluate(() => events.length), afterDestroy + 1);
+    assert.equal(await host.evaluate(() => events.at(-1)), null);
+    assert.equal(await host.evaluate(() => newController.getResult()), null);
+    assert.equal(await host.evaluate(() => controller.getResult()), null);
+    assert.equal(await host.locator('#receipt-identity').inputValue(), 'false');
+    await host.locator('#receipt-identity').selectOption('true');
+    await host.locator('#receipt-paid').selectOption('true');
+    for (let i = 0; i < 4; i++) await host.locator('#receipt-next').click();
+    assert.equal(await host.evaluate(() => newController.getResult().paymentStatus), 'paid');
+    assert.equal(await host.evaluate(() => controller.getResult()), null);
+    // A repeated teardown of the old controller must leave the new scene intact.
+    const beforeOldDestroy = await host.evaluate(() => events.length);
+    await host.evaluate(() => controller.destroy());
+    assert.equal(await host.evaluate(() => events.length), beforeOldDestroy);
+    assert.equal(await host.evaluate(() => newController.getResult().paymentStatus), 'paid');
+    assert.equal(await host.locator('[data-open-cents]').count(), 1);
+    await host.evaluate(() => newController.destroy());
     console.log('PASS: offline file preview; three guards; ledger; three languages; replay; refresh; keyboard; timer pause; reduced motion; print; mobile; reusable result + invalidation.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

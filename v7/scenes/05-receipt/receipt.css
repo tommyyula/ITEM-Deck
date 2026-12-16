@@ -25,9 +25,9 @@
 .receipt-scene li[aria-current="step"] { color: #50217c; font-weight: 800; }
 .receipt-scene .result { border-left: 6px solid #63309b; background: #f5eefc; padding: 20px; margin-top: 22px; }
 .receipt-scene .amount { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; margin: 5px 0; }
-.receipt-scene table { width: 100%; border-collapse: collapse; margin-top: 20px; font-variant-numeric: tabular-nums; }
+.receipt-scene table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 20px; font-variant-numeric: tabular-nums; }
 .receipt-scene caption { text-align: left; font-weight: 700; margin-bottom: 12px; }
-.receipt-scene th, .receipt-scene td { padding: 12px 6px; text-align: right; border-bottom: 1px solid #d9cde5; }
+.receipt-scene th, .receipt-scene td { padding: 12px 6px; overflow-wrap: anywhere; text-align: right; border-bottom: 1px solid #d9cde5; }
 .receipt-scene th:first-child, .receipt-scene td:first-child { text-align: left; }
 .receipt-scene footer { border-top: 1px solid #cdbedb; padding-top: 18px; }
 @media (max-width: 820px) { .receipt-scene { padding: 20px; } .receipt-scene .grid { grid-template-columns: 1fr; } .receipt-scene .panel { padding: 20px; } }
