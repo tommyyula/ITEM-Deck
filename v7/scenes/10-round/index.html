@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ITEM · Proposed round</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="round.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header>
+    <strong>ITEM / V7</strong>
+    <nav aria-label="Presentation settings">
+      <label><span data-text="language">Language</span> <select id="language"><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option></select></label>
+      <label><span data-text="edition">Reading mode</span> <select id="edition"><option value="full" data-text="full">Full</option><option value="brief" data-text="brief">Brief</option></select></label>
+      <button id="print" data-text="print">Print</button>
+    </nav>
+  </header>
+  <main>
+    <p class="eyebrow" data-text="kicker"></p>
+    <h1 data-text="title"></h1>
+    <p class="intro" data-text="intro"></p>
+    <section aria-labelledby="terms-title">
+      <h2 id="terms-title" data-text="terms"></h2>
+      <p id="scenario-status" class="status" role="status"></p>
+      <dl class="terms">
+        <div><dt data-text="pre"></dt><dd id="pre"></dd></div>
+        <div><dt data-text="raise"></dt><dd id="raise"></dd></div>
+        <div><dt data-text="post"></dt><dd id="post"></dd></div>
+        <div><dt data-text="stake"></dt><dd id="stake"></dd></div>
+      </dl>
+      <p id="formula" class="formula"></p>
+      <p data-text="formula"></p>
+      <p class="evidence" data-text="basis"></p>
+    </section>
+    <section aria-labelledby="uses-title">
+      <h2 id="uses-title" data-text="uses"></h2>
+      <p class="evidence" data-text="scope"></p>
+      <div class="controls">
+        <button id="play" data-text="play"></button>
+        <button id="replay" data-text="replay"></button>
+        <button id="previous" data-text="previous"></button>
+        <button id="next" data-text="next"></button>
+      </div>
+      <p id="motion-note" class="evidence" hidden data-text="reduced"></p>
+      <p id="step-status" role="status"></p>
+      <div id="allocations"></div>
+      <p id="total" class="total"></p>
+    </section>
+    <section class="closing" aria-labelledby="team-title">
+      <div><h2 id="team-title" data-text="team"></h2><p data-text="teamBody"></p></div>
+      <div><h2 data-text="limits"></h2><p data-text="limitsBody"></p></div>
+    </section>
+    <section class="scenario" aria-labelledby="scenario-title">
+      <h2 id="scenario-title" data-text="assumptions"></h2>
+      <form id="scenario-form" novalidate>
+        <label><span data-text="preInput"></span><input id="pre-input" type="number" min="1" step="1" value="600000000" required></label>
+        <label><span data-text="raiseInput"></span><input id="raise-input" type="number" min="1" step="1" value="30000000" required></label>
+        <button type="submit" data-text="apply"></button>
+        <button type="button" id="reset" data-text="reset"></button>
+      </form>
+      <p id="error" role="alert"></p>
+    </section>
+    <footer><p data-text="technology"></p><p data-text="keys"></p></footer>
+  </main>
+  <noscript>This preview requires JavaScript. Enable it locally; no network connection is required.</noscript>
+</body>
+</html>
