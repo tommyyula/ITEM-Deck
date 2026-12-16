@@ -32,6 +32,7 @@
       validated = false; message = 'initial'; step = 0; query();
     }
     function render() {
+      const focused = document.activeElement;
       root.lang = lang;
       root.querySelectorAll('[data-text]').forEach(node => { node.textContent = t(C[node.dataset.text]); });
       root.querySelectorAll('[data-boundary]').forEach(node => { node.textContent = t(C.boundaries[node.dataset.boundary]); });
@@ -64,6 +65,12 @@
       $('play').disabled = motion.matches || step === 3;
       $('next').setAttribute('aria-disabled', String(step === 3));
       $('motion').hidden = !motion.matches;
+      // Disabling a focused native control blurs it, regardless of update source.
+      if (root.contains(focused) && focused.disabled) {
+        const target = focused === $('play') ? (step === 3 ? 'replay' : 'next') :
+          focused === $('validate') && !$('fail').disabled ? 'fail' : 'query';
+        $(target).focus();
+      }
     }
     function act(action) {
       if (action === 'save') { saved = true; validated = false; message = 'saved'; }
@@ -86,16 +93,11 @@
       step = Math.min(step + 1, 3); if (step === 3) stop(); render();
     }
     function manual(action) {
-      const control = $(action);
-      const hadFocus = document.activeElement === control;
       stop();
       if (action === 'save') step = 1;
       if (action === 'fail') step = 2;
       if (action === 'publish') step = 3;
       act(action);
-      if (hadFocus && control.disabled) {
-        $(action === 'validate' ? 'fail' : 'query').focus();
-      }
     }
     $('language').onchange = event => { lang = event.target.value; render(); };
     $('view').onchange = event => { view = event.target.value; render(); };
