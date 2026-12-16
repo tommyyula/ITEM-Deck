@@ -1,0 +1,182 @@
+[
+  {
+    "path": "v7/scenes/01-yard/index.html",
+    "commit": "8bf747e2289ebee504aa3f565114dca08b7f183a",
+    "sha256": "af134e4106663b5b5202d6b3fea23a050a3f8d930823e47747f5f4eba5fc0db9"
+  },
+  {
+    "path": "v7/scenes/01-yard/scene.css",
+    "commit": "8bf747e2289ebee504aa3f565114dca08b7f183a",
+    "sha256": "a6e382a160dc4fb1a397272bb20853009d19adf2b8108e3a8c239c4f633e0faf"
+  },
+  {
+    "path": "v7/scenes/01-yard/scene.js",
+    "commit": "8bf747e2289ebee504aa3f565114dca08b7f183a",
+    "sha256": "a9bc903264f6d10970bd4062e812193f6488c101fa4b37ce59c73062a557beee"
+  },
+  {
+    "path": "v7/scenes/02-traction/index.html",
+    "commit": "e5bbd975353fe7cd9bcd85efe50a27ba4208a769",
+    "sha256": "22f752bb3e4e9d75cead240f25367dd109f385932be8408fcb4118581d708469"
+  },
+  {
+    "path": "v7/scenes/02-traction/scene.css",
+    "commit": "e5bbd975353fe7cd9bcd85efe50a27ba4208a769",
+    "sha256": "737eac4bbca86017269a0c94532135f0febb615e0fc5bfb5bdc286318fa12a23"
+  },
+  {
+    "path": "v7/scenes/02-traction/content.js",
+    "commit": "e5bbd975353fe7cd9bcd85efe50a27ba4208a769",
+    "sha256": "f746b3b94e01bbbcbf2a6edf9cb6145f62e30a0dcded862725ade5a4be580a4d"
+  },
+  {
+    "path": "v7/scenes/02-traction/scene.js",
+    "commit": "e5bbd975353fe7cd9bcd85efe50a27ba4208a769",
+    "sha256": "a25695ce7294e846cbb7f190de2e5a80200776c9909fd2b0ffdb9c4cfc89a026"
+  },
+  {
+    "path": "v7/scenes/03-arn/index.html",
+    "commit": "5f705f5a3c73ce13963a8c6b366a932ea6cf6889",
+    "sha256": "31b8125ef29e5d759379a8226dae7a587d9fe36cd6124c5c79a8f60352d57f47"
+  },
+  {
+    "path": "v7/scenes/03-arn/scene.css",
+    "commit": "5f705f5a3c73ce13963a8c6b366a932ea6cf6889",
+    "sha256": "4b5a4a36448b06264cdcfa37c3d241f3ac6872f78d7307e59fdd96959798ef40"
+  },
+  {
+    "path": "v7/scenes/03-arn/content.js",
+    "commit": "5f705f5a3c73ce13963a8c6b366a932ea6cf6889",
+    "sha256": "40673d40115635eca11145dda96cfad2e997971c439f375dfea9169d201eef3d"
+  },
+  {
+    "path": "v7/scenes/03-arn/scene.js",
+    "commit": "5f705f5a3c73ce13963a8c6b366a932ea6cf6889",
+    "sha256": "b8281a37b076d34a45d11705f2afb144e0296cfc50d33a84bcf856278f381287"
+  },
+  {
+    "path": "v7/scenes/04-land/index.html",
+    "commit": "87c87b29d63dfe6ea7bac0befe0ee35fa00aa99b",
+    "sha256": "62898f065c280b843ecadcc02f2bfda2d3edf4711c37416837aaae3f6ecc9789"
+  },
+  {
+    "path": "v7/scenes/04-land/scene.css",
+    "commit": "87c87b29d63dfe6ea7bac0befe0ee35fa00aa99b",
+    "sha256": "467fff916dbdbe60320958ac86421276fed24a497b329949f94191112ab11910"
+  },
+  {
+    "path": "v7/scenes/04-land/content.js",
+    "commit": "87c87b29d63dfe6ea7bac0befe0ee35fa00aa99b",
+    "sha256": "e1824ceb491121c4f6cd85be67fc7b339a1adb8ea81dc5225b00628402cfc583"
+  },
+  {
+    "path": "v7/scenes/04-land/scene.js",
+    "commit": "87c87b29d63dfe6ea7bac0befe0ee35fa00aa99b",
+    "sha256": "3cc5ba353bc2ab81f19996516a791681615972bde2f0afb169c0588d1652a49f"
+  },
+  {
+    "path": "v7/scenes/06-scale/index.html",
+    "commit": "ae8e791f2c3e336f10e3845de6a9d4ab3acef42a",
+    "sha256": "c53e5cd831128ee43ef3756b685547876514f3251b71f242711cf121db6a26ea"
+  },
+  {
+    "path": "v7/scenes/06-scale/style.css",
+    "commit": "ae8e791f2c3e336f10e3845de6a9d4ab3acef42a",
+    "sha256": "71dcde47df8f6b25773a1fecef07a5bf7f29472c8d6325449e857faa6455e113"
+  },
+  {
+    "path": "v7/scenes/06-scale/content.js",
+    "commit": "ae8e791f2c3e336f10e3845de6a9d4ab3acef42a",
+    "sha256": "23417768ef5a7958f8cc2ba053ff6f9f01cc888b0d709b7f2b8fb11eccda9afe"
+  },
+  {
+    "path": "v7/scenes/06-scale/scene.js",
+    "commit": "ae8e791f2c3e336f10e3845de6a9d4ab3acef42a",
+    "sha256": "94ff5bb133b8295264fd73b3fadc86775b0ae754d72d684adbff09348fad62dd"
+  },
+  {
+    "path": "v7/scenes/07-release/index.html",
+    "commit": "6706954d58613b9e50797152bc897b507c9da8b1",
+    "sha256": "99fa2e81ef932e3cec09fc7e6214b802417cc08ffc758ef2a61cff9cecb79df6"
+  },
+  {
+    "path": "v7/scenes/07-release/upstream/receipt.css",
+    "commit": "6706954d58613b9e50797152bc897b507c9da8b1",
+    "sha256": "41c11c6fe1600d459b0de7692bdb6ed1ddba577c6dcdefd8cc66c898b05c6d53"
+  },
+  {
+    "path": "v7/scenes/07-release/release.css",
+    "commit": "6706954d58613b9e50797152bc897b507c9da8b1",
+    "sha256": "a16046fb242b404d6ad0262dec3a8f27a9483ede06ae681f7939da46947fa311"
+  },
+  {
+    "path": "v7/scenes/07-release/upstream/receipt.js",
+    "commit": "6706954d58613b9e50797152bc897b507c9da8b1",
+    "sha256": "0b952211abb6997997952eb1e0222311ca193c010b36a656e8d678baa35f52de"
+  },
+  {
+    "path": "v7/scenes/07-release/release.js",
+    "commit": "6706954d58613b9e50797152bc897b507c9da8b1",
+    "sha256": "84c90706b89a5d3b10225d6694e0d78c6586a6dc521fcaa2b7e7a22bc22f3423"
+  },
+  {
+    "path": "v7/scenes/08-activation/index.html",
+    "commit": "21c1cde6046e24a5386afbf1c516cc75d23d58ef",
+    "sha256": "3c5400c15343e2ea5698ac61e1e55834e5968824661b335126f01719c8b0fe4d"
+  },
+  {
+    "path": "v7/scenes/08-activation/style.css",
+    "commit": "21c1cde6046e24a5386afbf1c516cc75d23d58ef",
+    "sha256": "8b9ec00b59f26e2a043e041d28e1967d714dda2225cc7cfde57929c8a6c5ea23"
+  },
+  {
+    "path": "v7/scenes/08-activation/model.js",
+    "commit": "21c1cde6046e24a5386afbf1c516cc75d23d58ef",
+    "sha256": "56aa89174d3b644b606b39fe1d7c920daecd7c2a86747682135fce40cad70a60"
+  },
+  {
+    "path": "v7/scenes/08-activation/scene.js",
+    "commit": "21c1cde6046e24a5386afbf1c516cc75d23d58ef",
+    "sha256": "f1dd2a2a93afb0dafa5e0157d40390d7384e6f341ebca17c08715186d0e61c7b"
+  },
+  {
+    "path": "v7/scenes/11-vendors/index.html",
+    "commit": "0bf46ae84e2c299e943ec5dbca6cd5822c2e62e1",
+    "sha256": "96e556f5d38e9112f2d9491e3f5405ad28e8f457a19d332e4012682258640da1"
+  },
+  {
+    "path": "v7/scenes/11-vendors/vendors.css",
+    "commit": "0bf46ae84e2c299e943ec5dbca6cd5822c2e62e1",
+    "sha256": "4cecabf1e54aefe2579c8047b8701130c134e30de98cba6394188ceb1c87f1f5"
+  },
+  {
+    "path": "v7/scenes/11-vendors/vendors.js",
+    "commit": "0bf46ae84e2c299e943ec5dbca6cd5822c2e62e1",
+    "sha256": "27ab0f3eb14bbb494e19b559c232f7786b3d68fd86cbfe596f7d8481079c2fdc"
+  },
+  {
+    "path": "v7/scenes/12-returns/index.html",
+    "commit": "fc944c04bba6000a747f8bc89943cf95e347f792",
+    "sha256": "d282256e3d8ad699c470947c1fb368e780c72799309cfe41993f63aaefd343fa"
+  },
+  {
+    "path": "v7/scenes/12-returns/style.css",
+    "commit": "fc944c04bba6000a747f8bc89943cf95e347f792",
+    "sha256": "0a76875467cbc5e1e3ef1f990e3da14e3bd6ba125f3fc1417878b036647618bb"
+  },
+  {
+    "path": "v7/scenes/12-returns/upstream-round.js",
+    "commit": "fc944c04bba6000a747f8bc89943cf95e347f792",
+    "sha256": "f4c6b86eeb63df4aa4fe9304b699fe90df9a84ec619c799dfa09bde6dd6f844c"
+  },
+  {
+    "path": "v7/scenes/12-returns/returns.js",
+    "commit": "fc944c04bba6000a747f8bc89943cf95e347f792",
+    "sha256": "fa12fb82103f402948a0f32ad642d87d827d5fbf874073dc764d3549c137fe7a"
+  },
+  {
+    "path": "v7/scenes/12-returns/preview.js",
+    "commit": "fc944c04bba6000a747f8bc89943cf95e347f792",
+    "sha256": "e4e44fec20d8e9ca5d34d3f5c6bb6a0e463bf22143e86b69db181d3a63a17108"
+  }
+]
