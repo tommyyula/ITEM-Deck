@@ -8,6 +8,7 @@ let step = 0;
 let timer = null;
 let scenario = false;
 let statusKey = '';
+let inputState = 'applied';
 const money = value => new Intl.NumberFormat(language, { style: 'currency', currency: 'USD', currencyDisplay: 'code', maximumFractionDigits: 2 }).format(value);
 const headlineMoney = value => `USD ${new Intl.NumberFormat(language, { maximumFractionDigits: 6 }).format(value / 1000000)}M`;
 function pause() { clearInterval(timer); timer = null; $('play').textContent = copy[language].play; $('play').setAttribute('aria-pressed', 'false'); }
@@ -30,7 +31,8 @@ function render() {
   $('post').textContent = headlineMoney(round.postMoney);
   $('stake').textContent = new Intl.NumberFormat(language, { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(round.ownership.value);
   $('formula').textContent = `${money(round.ownership.numerator)} / ${money(round.ownership.denominator)} = ${round.ownership.numerator} / ${round.ownership.denominator}`;
-  $('scenario-status').textContent = statusKey ? t[statusKey] : '';
+  $('scenario-status').textContent = inputState === 'applied' ? (statusKey ? t[statusKey] : '') : t[inputState === 'invalid' ? 'unapplied' : inputState];
+  $('error').textContent = inputState === 'invalid' ? t.invalid : '';
   $('allocations').replaceChildren(...allocations.map((percent, i) => {
     const card = document.createElement('article');
     const [name, role, goal, evidence] = t.cards[i];
@@ -52,7 +54,7 @@ function render() {
   if (timer !== null) $('play').textContent = t.pause;
   selectStep(step);
 }
-$('language').addEventListener('change', event => { language = event.target.value; $('error').textContent = ''; render(); });
+$('language').addEventListener('change', event => { language = event.target.value; render(); });
 $('edition').addEventListener('change', event => { document.body.dataset.edition = event.target.value; });
 $('play').addEventListener('click', () => {
   if (timer !== null) return pause();
@@ -67,6 +69,10 @@ document.addEventListener('keydown', event => {
   if (/INPUT|SELECT|TEXTAREA/.test(event.target.tagName) || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); pause(); selectStep(step + (event.key === 'ArrowRight' ? 1 : -1)); }
 });
+$('scenario-form').addEventListener('input', () => {
+  if (inputState !== 'invalid') inputState = 'draft';
+  render();
+});
 $('scenario-form').addEventListener('submit', event => {
   event.preventDefault();
   try {
@@ -74,14 +80,14 @@ $('scenario-form').addEventListener('submit', event => {
     round = updated;
     scenario = updated.preMoney !== baseline.preMoney || updated.primary !== baseline.primary;
     statusKey = scenario ? 'scenario' : 'baseline';
-    $('error').textContent = '';
+    inputState = 'applied';
     pause(); selectStep(0); render();
-  } catch { $('error').textContent = copy[language].invalid; }
+  } catch { inputState = 'invalid'; render(); }
 });
 $('reset').addEventListener('click', () => {
   round = calculateRound(); scenario = false; statusKey = 'baseline';
   $('pre-input').value = baseline.preMoney; $('raise-input').value = baseline.primary;
-  $('error').textContent = ''; pause(); step = 0; render();
+  inputState = 'applied'; pause(); step = 0; render();
 });
 $('print').addEventListener('click', () => { pause(); window.print(); });
 window.addEventListener('beforeprint', pause);

@@ -18,6 +18,8 @@
       formula: 'Ownership = primary capital / post-money. Full precision is retained; only the displayed percentage is rounded.',
       uses: 'Three allocations. Three acceptance trails.', owner: 'Accountable role', proof: 'Required acceptance evidence', pending: 'Proposed milestone · evidence pending', scope: 'Scope: planned use of this round, not achieved results. Source: VC Pitch 74062d9; roles and evidence gates below are proposed acceptance criteria.',
       assumptions: 'Explore different terms', preInput: 'Pre-money (whole USD)', raiseInput: 'Primary capital (whole USD)', apply: 'Apply scenario', reset: 'Restore proposed terms', invalid: 'Enter positive whole USD amounts with a safe integer total.',
+      draft: 'Edited inputs have not been applied. All results and allocations below show the last valid calculation.',
+      unapplied: 'These inputs were not applied. All results and allocations below show the last valid calculation.',
       scenario: 'Illustrative scenario applied. Previous calculations are invalid; proposed terms and evidence do not validate this scenario.', baseline: 'Proposed baseline restored. Operating evidence remains pending.',
       play: 'Play walkthrough', pause: 'Pause', replay: 'Replay', previous: 'Previous step', next: 'Next step', print: 'Print', step: 'Selected allocation', reduced: 'Reduced motion: use the step buttons. Automatic playback is disabled.',
       team: 'Responsibilities before names', teamBody: 'These are responsibility roles, not confirmed appointments. No personal names or biographies are asserted. Acceptance owners must be confirmed before delivery.',
@@ -35,7 +37,7 @@
       language: '语言', edition: '阅读模式', full: '完整版', brief: '简版', terms: '拟议新股融资', pre: '投前估值', raise: '新股融资', post: '投后估值', stake: '新投资人持股',
       basis: '来源：公开 VC Pitch，版本 74062d9，融资章节。条款为拟议，融资尚未完成。全部金额为美元。假设不扩大期权池，无可转证券或老股转让；未模拟未来稀释。', formula: '持股＝新股融资额／投后估值。保留全精度，仅显示百分比时四舍五入。',
       uses: '三笔资金，三条验收链。', owner: '责任角色', proof: '待取得的验收证据', pending: '拟议里程碑 · 证据待验证', scope: '范围：本轮资金的计划用途，不是已实现结果。来源：VC Pitch 74062d9；下列角色及证据门槛为拟议验收标准。',
-      assumptions: '调整条款试算', preInput: '投前估值（整数美元）', raiseInput: '新股融资（整数美元）', apply: '应用模拟', reset: '恢复拟议条款', invalid: '请输入正整数美元，合计须在安全整数范围内。', scenario: '已应用模拟。旧计算失效；拟议条款及证据不构成本模拟的验证。', baseline: '已恢复拟议基线。经营证据仍待验证。',
+      assumptions: '调整条款试算', preInput: '投前估值（整数美元）', raiseInput: '新股融资（整数美元）', apply: '应用模拟', reset: '恢复拟议条款', invalid: '请输入正整数美元，合计须在安全整数范围内。', draft: '本次编辑尚未应用。以下结果及预算均为上次有效计算。', unapplied: '本次输入未应用。以下结果及预算均为上次有效计算。', scenario: '已应用模拟。旧计算失效；拟议条款及证据不构成本模拟的验证。', baseline: '已恢复拟议基线。经营证据仍待验证。',
       play: '播放走查', pause: '暂停', replay: '重播', previous: '上一步', next: '下一步', print: '打印', step: '当前资金用途', reduced: '减动模式：请用逐步按钮，自动播放已禁用。',
       team: '先明确职责，再确认人选', teamBody: '此处为责任角色，不代表已确认任命。不展示姓名或履历。交付前仍须确认验收负责人。', limits: '仍需取得的证据', limitsBody: '发布验收、独立客户付费上线与回款、第二站验收、部署及支持成本均待验证。不沿用旧融资或现金期限。', technology: '保留 Headless Neuro-Symbolic AI。新版 AI OS 仍为 UAT；本预览不连接真实系统。', total: '预算合计', keys: '键盘：Tab 移动，Enter 或空格操作；表单外用左右箭头逐步查看。',
       cards: [
@@ -49,7 +51,7 @@
       language: '言語', edition: '表示モード', full: '詳細版', brief: '要約版', terms: '新株発行による調達案', pre: '調達前評価額', raise: '新株調達額', post: '調達後評価額', stake: '新規投資家の持分',
       basis: '出典：公開 VC Pitch、版 74062d9、資金調達の項。提示条件であり調達完了ではない。金額は米ドル。オプションプール拡大、転換証券、既存株式売却は想定せず、将来の希薄化は計算外。', formula: '持分＝新株調達額／調達後評価額。精度を保持し、表示する百分率だけを丸める。',
       uses: '三つの配分と検収への道筋', owner: '責任を負う役割', proof: '取得すべき検収証拠', pending: '計画段階 · 証拠は未検証', scope: '範囲：今回の資金使途の計画であり、達成済みの成果ではない。出典：VC Pitch 74062d9。以下の役割と証拠条件は検収基準案。',
-      assumptions: '条件を変えて試算', preInput: '調達前評価額（整数米ドル）', raiseInput: '新株調達額（整数米ドル）', apply: '試算を適用', reset: '提示条件に戻す', invalid: '正の整数米ドルを入力。合計は安全な整数の範囲内。', scenario: '試算を適用。以前の計算は無効。提示条件と証拠はこの試算を検証するものではない。', baseline: '提示条件に復帰。事業の証拠は引き続き未検証。',
+      assumptions: '条件を変えて試算', preInput: '調達前評価額（整数米ドル）', raiseInput: '新株調達額（整数米ドル）', apply: '試算を適用', reset: '提示条件に戻す', invalid: '正の整数米ドルを入力。合計は安全な整数の範囲内。', draft: '編集した入力は未適用。以下の結果と配分は前回の有効な計算。', unapplied: '今回の入力は未適用。以下の結果と配分は前回の有効な計算。', scenario: '試算を適用。以前の計算は無効。提示条件と証拠はこの試算を検証するものではない。', baseline: '提示条件に復帰。事業の証拠は引き続き未検証。',
       play: '順に再生', pause: '一時停止', replay: '最初から', previous: '前へ', next: '次へ', print: '印刷', step: '選択中の配分', reduced: '動きを減らす設定：ステップボタンを使用。自動再生は無効。',
       team: '人名より先に役割を明確に', teamBody: '記載は責任を負う役割であり、確定した任命ではない。氏名や経歴は記載しない。納品前に検収責任者の確認が必要。', limits: '引き続き必要な証拠', limitsBody: 'リリース検収、独立顧客の有償稼働と入金、追加拠点の検収、導入費と保守費は未検証。過去の調達条件や資金残存期間は転用しない。', technology: 'Headless Neuro-Symbolic AI を維持。新 AI OS は引き続き UAT。本プレビューは実システムに接続しない。', total: '配分合計', keys: 'キーボード：Tab で移動、Enter またはスペースで操作。フォーム外では左右矢印で順に確認。',
       cards: [

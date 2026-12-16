@@ -60,6 +60,18 @@ async function run() {
     await page.locator('#replay').click();
     assert.match(await page.locator('#step-status').innerText(), /1 \/ 3/);
     await page.locator('#pre-input').fill('300000000');
+    const draftLabels = { en: 'Edited inputs have not been applied.', zh: '本次编辑尚未应用。', ja: '編集した入力は未適用。' };
+    const rejectedLabels = { en: 'These inputs were not applied.', zh: '本次输入未应用。', ja: '今回の入力は未適用。' };
+    const errorsByLanguage = { en: 'Enter positive whole USD amounts', zh: '请输入正整数美元', ja: '正の整数米ドルを入力' };
+    for (const language of ['en', 'zh', 'ja']) {
+      await page.locator('#language').selectOption(language);
+      assert.ok((await page.locator('#scenario-status').innerText()).startsWith(draftLabels[language]));
+      assert.equal(await page.locator('#stake').innerText(), '4.76%');
+      await page.emulateMedia({ media: 'print' });
+      assert.equal(await page.locator('#scenario-status').isVisible(), true);
+      await page.emulateMedia({ media: 'screen' });
+    }
+    await page.locator('#language').selectOption('en');
     await page.locator('button[type="submit"]').click();
     assert.equal(await page.locator('#stake').innerText(), '9.09%');
     assert.match(await page.locator('#post').innerText(), /330M/);
@@ -68,7 +80,38 @@ async function run() {
     await page.locator('button[type="submit"]').click();
     assert.match(await page.locator('#error').innerText(), /positive whole USD/);
     assert.equal(await page.locator('#stake').innerText(), '9.09%');
+    for (const language of ['en', 'zh', 'ja', 'en']) {
+      await page.locator('#language').selectOption(language);
+      assert.ok((await page.locator('#error').innerText()).startsWith(errorsByLanguage[language]));
+      assert.ok((await page.locator('#scenario-status').innerText()).startsWith(rejectedLabels[language]));
+      assert.equal(await page.locator('#raise-input').inputValue(), '0');
+      assert.equal(await page.locator('#stake').innerText(), '9.09%');
+      await page.emulateMedia({ media: 'print' });
+      assert.equal(await page.locator('#error').isVisible(), true);
+      assert.equal(await page.locator('#scenario-status').isVisible(), true);
+      assert.equal(await page.locator('#scenario-form').isVisible(), false);
+      if (process.env.ROUND_ARTIFACTS) {
+        mkdirSync(process.env.ROUND_ARTIFACTS, { recursive: true });
+        await page.pdf({ path: path.join(process.env.ROUND_ARTIFACTS, `invalid-${language}.pdf`), format: 'A4', printBackground: true, margin: { top: '12mm', bottom: '12mm', left: '12mm', right: '12mm' } });
+      }
+      await page.emulateMedia({ media: 'screen' });
+    }
+    if (process.env.ROUND_ARTIFACTS) await page.screenshot({ path: path.join(process.env.ROUND_ARTIFACTS, 'invalid-input.png'), fullPage: true });
+    await page.locator('#raise-input').fill('60000000');
+    await page.locator('button[type="submit"]').click();
+    assert.equal(await page.locator('#error').innerText(), '');
+    assert.equal(await page.locator('#stake').innerText(), '16.67%');
+    assert.match(await page.locator('#scenario-status').innerText(), /Illustrative scenario applied/);
+    for (const language of ['zh', 'ja', 'en']) {
+      await page.locator('#language').selectOption(language);
+      assert.equal(await page.locator('#error').innerText(), '');
+      assert.equal(await page.locator('#stake').innerText(), '16.67%');
+    }
+    await page.locator('#raise-input').fill('0');
+    await page.locator('button[type="submit"]').click();
     await page.locator('#reset').click();
+    assert.equal(await page.locator('#error').innerText(), '');
+    assert.match(await page.locator('#scenario-status').innerText(), /Proposed baseline restored/);
     assert.equal(await page.locator('#stake').innerText(), '4.76%');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => document.getElementById('play').disabled);
