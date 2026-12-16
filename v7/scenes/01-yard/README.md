@@ -21,6 +21,8 @@ git diff --check
 
 The regression opens a file URL in an offline Chromium context and exercises real controls: split identity, missing/matching container evidence, revision invalidation, pickup appointment/hold/authorization/passage, independence of the two events, EN/ZH/JA, keyboard Enter, pause, replay, reduced motion, mobile overflow and print output. It emits two synthetic comparison screenshots and a printable PDF beside the test; generated files are ignored by Git.
 
+In each language, the keyboard regression resets the scene, tabs to Play, starts with Enter, waits for the automatic second frame, and presses Enter without refocusing. Focus must remain on Pause after the timer update, and the second frame must remain selected beyond the next scheduled tick after pausing.
+
 Manual route: tractor gate-out → inspect container and receiving → container also leaves → add matching YMS receipt → change appointment → clear hold without authorization → authorize without passage receipt → add passage receipt → change a condition → replay. Use Tab / Space / Enter to operate native controls. Enable reduced motion to suppress motion and use Next step. Print preserves current states and evidence labels. Printing captures current conditions, not a record of production verification.
 
 Validated locally with offline Playwright Chromium: behavior checks passed, no page errors, 390 px viewport had no horizontal overflow, and the two-page English print output was visually inspected. Three-language content and keyboard operation passed browser checks. Independent review and real deployment remain pending. No claim is made about actual production writes or updated AI OS deployment.

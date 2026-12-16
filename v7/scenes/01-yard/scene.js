@@ -35,6 +35,10 @@
     function invalidate(){revision++;published=false;stop();}
     function invalidateRule(){ruleRevision++;result=null;rule.receipt=false;}
     function render() {
+      const active = root.contains(document.activeElement) ? document.activeElement : null;
+      const focusTarget = active?.id ? `#${active.id}` : active?.dataset.step !== undefined
+        ? `[data-step="${active.dataset.step}"]` : active?.dataset.key
+        ? `[data-key="${active.dataset.key}"]` : null;
       const oldStep = root.dataset.frame;
       root.dataset.frame = String(step);
       root.classList.toggle('reduced',reduced);
@@ -50,6 +54,7 @@
       <p>${t('trace')}</p><p id="trace">${t(published?'traceDone':'traceWait')} · DEMO v${revision}${published?' / P'+revision+' / V'+revision+' / A'+revision:''}</p></section>
       <section class="panel"><h2>${t('rules')}</h2><p class="tag">${t('ruleScope')}</p><div class="checks">${Object.entries(rule).map(([key,value])=>field(key,value)).join('')}</div><button id="evaluate">${t('evaluate')}</button><p id="rule-result" class="result" role="status">${t(result||'invalid')} · DEMO ${ruleRevision}</p></section><footer>${t('foot')}</footer>`;
       root.querySelector('#language').value=lang;
+      if (focusTarget) root.querySelector(focusTarget)?.focus({preventScroll:true});
       if (!reduced && oldStep !== undefined && Number(oldStep) !== step) {
         const distance = root.querySelector('.yard').clientWidth * .62;
         const delta = step > Number(oldStep) ? -distance : distance;
