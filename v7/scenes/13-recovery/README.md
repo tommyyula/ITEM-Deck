@@ -18,6 +18,7 @@ With Node.js, Playwright and Google Chrome installed:
 
 ```sh
 node v7/scenes/13-recovery/recovery.test.cjs
+node v7/scenes/13-recovery/focus.test.cjs
 git diff --check
 ```
 
@@ -33,3 +34,5 @@ Manual walkthrough: advance the dock story twice and stop at readback. Scroll to
 - Reviewed desktop screenshot and Chrome-generated English, Chinese and Japanese print output, rendered with macOS PDFKit. No source screenshots or original records are included.
 - Initial reduced-motion assertion ran before the media event; fixed the test to wait for the rendered disabled state. Mobile test then exposed a native select minimum-width overflow; constrained its width and added a full text summary of selected conditions. Both checks pass after correction.
 - `node --check scene.js` and `git diff --check` pass. Independent review and source-document audit remain separate acceptance work.
+
+- Focus regression: real Tab, Enter and Shift+Tab retain all three language controls, both conditions and every action across automatic advance. Play and Next move to Replay when disabled at the endpoint. Dynamic reduced motion retains available controls and moves disabled Play to Replay; restoring motion does not restart playback. The focused control identity is captured centrally before every render, including visibility and motion changes.

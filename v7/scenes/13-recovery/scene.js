@@ -181,7 +181,15 @@
       clearInterval(timer);
       timer = null;
     }
-    function render(focus) {
+    function focusedControl() {
+      const active = document.activeElement;
+      if (!root.contains(active)) return null;
+      for (const key of ["lang", "field", "action"]) {
+        if (active.dataset[key]) return `[data-${key}="${active.dataset[key]}"]`;
+      }
+      return null;
+    }
+    function render(focus = focusedControl()) {
       root.lang = lang;
       root.innerHTML = `<header class="toolbar"><strong>ITEM / V7 / 13</strong><nav class="controls" aria-label="${label("language")}">${["en", "zh", "ja"].map((l, i) => `<button data-lang="${l}" lang="${l}" aria-pressed="${lang === l}">${["English", "中文", "日本語"][i]}</button>`).join("")}<button data-action="print">${label("print")}</button></nav></header>
         <p class="eyebrow">Headless Neuro-Symbolic AI</p><h1>${label("title")}</h1><p>${label("intro")}</p>
@@ -198,7 +206,11 @@
         <p>${label("device")}: ${label(device)} · ${label("receipt")}: ${label(receipt)}</p><p><button class="primary" data-action="evaluate">${label("evaluate")}</button></p><div role="status" class="result" data-proposal>${label(!result ? "invalid" : device === "unknown" ? "unknownResult" : receipt === "missing" ? "missingResult" : device === "executed" ? "executedResult" : "notExecutedResult")}</div>
         <div class="print-only"><h3>${label("simulation")}</h3>${["unknownResult", "missingResult", "executedResult", "notExecutedResult"].map((k) => `<p>${label(k)}</p>`).join("")}</div></section>
         <footer>${label("maturity")}</footer>`;
-      if (focus) root.querySelector(focus)?.focus();
+      if (focus) {
+        const target = root.querySelector(focus);
+        const available = target && !target.disabled;
+        (available ? target : root.querySelector('[data-action="replay"]')).focus();
+      }
     }
     function onClick(event) {
       const button = event.target.closest("button");
@@ -228,21 +240,10 @@
           timer = setInterval(() => {
             step = Math.min(2, step + 1);
             if (step === 2) stop();
-            const active = root.contains(document.activeElement)
-              ? document.activeElement.dataset.action
-              : null;
-            render(
-              active === "play" && step === 2
-                ? '[data-action="replay"]'
-                : active
-                  ? `[data-action="${active}"]`
-                  : null,
-            );
+            render();
           }, 2500);
       }
-      render(
-        `[data-action="${action === "next" && step === 2 ? "replay" : action}"]`,
-      );
+      render(`[data-action="${action}"]`);
     }
     function onChange(event) {
       const field = event.target.dataset.field;
