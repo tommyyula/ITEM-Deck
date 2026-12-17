@@ -15,9 +15,12 @@ SOURCES = [
  ('06','06-scale','ae8e791f2c3e336f10e3845de6a9d4ab3acef42a'),
  ('07','07-release','6706954d58613b9e50797152bc897b507c9da8b1'),
  ('08','08-activation','21c1cde6046e24a5386afbf1c516cc75d23d58ef'),
+ ('09','09-catalog','d9d47a56eb8b686f1200de1cb7f1d71775bd122d'),
+ ('10','10-round','36b7d2c094cbeca4f8a4e4dcc6b6846564881436'),
  ('11','11-vendors','0bf46ae84e2c299e943ec5dbca6cd5822c2e62e1'),
  ('12','12-returns','fc944c04bba6000a747f8bc89943cf95e347f792'),
  ('13','13-recovery','f27ddb0835fb9b964e1593cafaaeaa9389e245c0'),
+ ('14','14-reverse','b8c748764c6e24b99f5ca30a37f0e62a58fb03dd'),
 ]
 def read(sha,path):
     return subprocess.check_output(['git','show',f'{sha}:{path}']).decode()

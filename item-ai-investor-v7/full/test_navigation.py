@@ -45,7 +45,7 @@ with sync_playwright() as p:
     assert abs(page.locator('#overview').bounding_box()['y']) <= 2
     assert page.locator('#overview').evaluate('(e)=>e===document.activeElement')
     page.close()
-    keys = ['01','02','03','04','06','07','08','09','11','12','13','14','team']
+    keys = ['01','02','03','04','06','07','08','09','10','11','12','13','14','team']
     for key in keys:
         print('deep link', key, flush=True)
         page = open_page('#' + key)
@@ -55,10 +55,10 @@ with sync_playwright() as p:
             assert page.locator('#reader-title').inner_text().startswith(key + ' / ')
             reader_y = page.locator('#reader').bounding_box()['y']
             assert 0 <= reader_y < page.viewport_size['height']/2, (key, lang, reader_y)
-            if key not in ['09','14','team']:
+            if key not in ['team']:
                 assert abs(reader_y - 20) <= 2, (key, lang, reader_y)
             frame = page.locator('iframe:visible')
-            if key not in ['09','14','team']:
+            if key not in ['team']:
                 assert frame.get_attribute('data-scene') == key
                 assert frame.element_handle().content_frame().locator('html').get_attribute('lang') == lang
         page.locator('#back').focus(); page.keyboard.press('Enter')
@@ -75,5 +75,5 @@ with sync_playwright() as p:
         page.close()
     assert not errors, errors
     assert not network, network
-    print('PASS: cover, unknown/overview hashes, 13 deep links x 3 languages, keyboard return/re-entry, hash navigation; offline; 0 browser errors')
+    print('PASS: cover, unknown/overview hashes, 14 deep links x 3 languages, keyboard return/re-entry, hash navigation; offline; 0 browser errors')
     browser.close()

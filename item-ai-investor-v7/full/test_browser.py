@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page.goto((HERE/'index.html').as_uri())
     def select(key):
         page.locator(f'[data-topic="{key}"]').click()
-        if key in ['09','14','team']:
+        if key in ['team']:
             assert page.locator('iframe:visible').count()==0
             assert not page.locator('#scene-print').is_enabled()
             return
@@ -30,7 +30,7 @@ with sync_playwright() as p:
         assert button.evaluate('(e)=>e===document.activeElement')
     assert page.locator('html').get_attribute('lang')=='en'
     # Every fixed component really renders and translates through its own controls.
-    for key in ['01','02','03','04','06','07','08','11','12','13']:
+    for key in ['01','02','03','04','06','07','08','09','10','11','12','13','14']:
         frame=select(key)
         english=frame.locator('h1').first.inner_text()
         for lang in ['zh','ja','en']:
@@ -66,6 +66,21 @@ with sync_playwright() as p:
     page.locator('#back').click();select('03');frame=select('12')
     assert frame.locator('#multiple').input_value()=='10'
     assert frame.locator('#capital').input_value()=='diluted'
+    # The integrated operating model consumes the same exact prerequisite results.
+    keyboard_language('en');frame=select('14')
+    assert frame.evaluate('ItemReverse.compute().exit.equityUSD')==3150000000
+    assert frame.evaluate('ItemReverse.compute().exit.equityUSD===ItemReturns.calculate(ItemReverse.defaults).equityUSD')
+    assert frame.evaluate('ItemReverse.compute().delivery.deliverableSitesPerYear===ScaleScene.compute(ScaleScene.defaults).exit.deliverableSitesPerYear')
+    frame.locator('#debt').fill('73')
+    assert frame.locator('#ev').inner_text()=='3,223,000,000'
+    keyboard_language('zh');keyboard_language('ja')
+    select('10');frame=select('14')
+    assert frame.locator('#debt').input_value()=='73'
+    assert frame.locator('#ev').inner_text()=='3,223,000,000'
+    frame.locator('#price').fill('0')
+    assert frame.locator('#revenue-sites').inner_text()!='52,500'
+    frame.locator('#reset').click()
+    keyboard_language('en');frame=select('12')
     # Replay, pause and theme-switch pause retain a stable frame.
     frame.locator('#replay').focus();page.keyboard.press('Space')
     assert '1 / 4' in frame.locator('#step-status').inner_text()
@@ -97,19 +112,19 @@ with sync_playwright() as p:
     assert frame.locator('[data-proposal]').inner_text()!=result
     # Reduced motion in the embedded documents: no autoplay, manual steps remain.
     page.emulate_media(reduced_motion='reduce')
-    for key,play in [('01','#play'),('03','#arn-play'),('07','#release-play'),('12','#play'),('13','[data-action="play"]')]:
+    for key,play in [('01','#play'),('03','#arn-play'),('07','#release-play'),('10','#play'),('12','#play'),('14','#play'),('13','[data-action="play"]')]:
         frame=select(key);assert frame.locator(play).is_disabled(),key
     frame=select('08');frame.locator('#play').click();step=frame.locator('#step').inner_text();page.wait_for_timeout(2600);assert frame.locator('#step').inner_text()==step
     frame=select('12');frame.locator('#next').click()
     assert '3 / 4' in frame.locator('#step-status').inner_text()
-    for key in ['09','14','team']:select(key)
+    for key in ['team']:select(key)
     # Mobile and projection layouts, in all three languages, including embedded cases.
     for lang in ['en','zh','ja']:
         keyboard_language(lang)
         for width in [375,1920]:
             page.set_viewport_size({'width':width,'height':1080})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            for key in ['01','03','07','12','13']:
+            for key in ['01','02','03','04','06','07','08','09','10','11','12','13','14']:
                 frame=select(key)
                 assert frame.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width,key)
     page.set_viewport_size({'width':1440,'height':1100})
@@ -119,6 +134,14 @@ with sync_playwright() as p:
     for lang in ['en','zh','ja']:
         keyboard_language(lang)
         page.pdf(path=str(OUT/f'index-{lang}.pdf'),format='A4',print_background=True)
+    for key in ['10','14']:
+        frame=select(key)
+        for lang in ['en','zh','ja']:
+            keyboard_language(lang)
+            static=context.new_page()
+            static.set_content(re.sub(r'<script\b[^>]*>[\s\S]*?</script>', '', frame.content()))
+            static.pdf(path=str(OUT/f'case-{key}-{lang}.pdf'),format='A4',print_background=True)
+            static.close()
     frame=select('12')
     # Test the actual host print button, redirecting only the browser print dialog.
     frame.evaluate("window.print=()=>{window.printRequested=true;window.dispatchEvent(new Event('beforeprint'));}")
@@ -137,11 +160,11 @@ with sync_playwright() as p:
     # Read the payload, not merely visible text, for external resources / source drift.
     payload=page.locator('#bundle').text_content()
     data=json.loads(payload)
-    assert len(data['manifest'])==39
+    assert len(data['manifest'])==55
     for scene in data['scenes'].values():
         assert '<script src=' not in scene['html']
         assert '<link rel="stylesheet"' not in scene['html']
     assert not network, network
     assert not errors, errors
-    print('PASS: 10 scenes x 3 languages; 2 complete paths; dependent invalidation; keyboard; pause/replay; reduced motion; 375/1920 layouts; print PDFs; 0 network requests; 0 browser errors')
+    print('PASS: 13 scenes x 3 languages; 2 complete paths; dependent invalidation; keyboard; pause/replay; reduced motion; 375/1920 layouts; print PDFs; 0 network requests; 0 browser errors')
     browser.close()
