@@ -20,7 +20,7 @@ async function test(browser,name,dir){
   const change=async(k,n)=>page.locator(`section.on [data-key="${k}"][data-i="${n}"]`).click();
   const go=async id=>{await page.evaluate(id=>DECK.goId(id),id);assert.equal(await page.evaluate(()=>DECK.state().id),id)};
   const localize=l=>page.locator(`[data-lang="${l}"]`).click();
-  const size=name==='brief'?18:33;
+  const size=name==='brief'?20:33;
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   assert.equal(await page.locator('.slide').count(),size);
   assert.match(await text(),/Headless Neuro-Symbolic AI/);
@@ -38,24 +38,24 @@ async function test(browser,name,dir){
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(()=>document.activeElement.dataset.id),'release');
   await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(()=>document.activeElement.dataset.key),'verified');
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'test');
   await page.keyboard.press('n');assert.ok(await page.locator('#notes').isVisible());
   await page.keyboard.press('Escape');
   await go('yard');
+  assert.equal(await page.evaluate(()=>currentStep('yard')),0);
+  await page.waitForFunction(()=>currentStep('yard')===1);
   await page.locator('.on [data-act=play]').click();
-  await page.waitForTimeout(3200);
-  assert.equal(await page.evaluate(()=>currentStep('yard')),1);
-  await page.locator('.on [data-act=play]').click();
-  await page.waitForTimeout(3150);
+  await page.waitForTimeout(5600);
   assert.equal(await page.evaluate(()=>currentStep('yard')),1);
   await page.locator('.on [data-act=forward]').click();
   assert.equal(await page.evaluate(()=>currentStep('yard')),2);
-  await change('departed',1);assert.match(await text(),/Verify both/);
-  await change('departed',0);
+  await page.locator('.on [data-act=back]').click();
+  assert.equal(await page.evaluate(()=>currentStep('yard')),1);
   await page.emulateMedia({reducedMotion:'reduce'});
   for(const l of ['en','zh','ja']){
     await page.goto(file+'?lang='+l+'#release');
     assert.equal(await page.evaluate(()=>DECK.state().id),'release');
+    await page.locator('.on [data-act=test]').click();
     assert.match(await text(),/1,000/);
     await change('paid',1);await change('ack',1);
     assert.equal(await page.locator('.on [data-key=ack][aria-pressed=true]').getAttribute('data-i'),'1');
@@ -67,10 +67,10 @@ async function test(browser,name,dir){
       await change('ack',1)
     }
     if(name==='full'){
-      await go('cash');await change('paid',0);await go('release');assert.match(await text(),/1,000/);
+      await change('paid',0);assert.match(await text(),/1,000/);
       await go('catalog');await change('txCatalog',2);assert.match(await page.locator('.on .tx-value').first().innerText(),/1,200/);
       await change('txCatalog',3);assert.match(await page.locator('.on .tx-value').first().innerText(),/1,000/);
-      await go('rates');assert.match(await text(),/1,741/);await go('gate');await change('gateClear',1);
+      await go('rates');assert.match(await text(),/1,741/);await go('gate');assert.match(await text(),/98,000/);
     }
     await go('activation');assert.match(await text(),/25\.2M/);
     await change('mnPace',3);assert.match(await text(),/88\.2%/);
