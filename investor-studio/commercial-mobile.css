@@ -1,0 +1,57 @@
+@media screen and (max-width:800px) and (orientation:portrait){
+ .slide:is([data-id="scale"],[data-id="round"],[data-id="returns"],[data-id="activation"],[data-id="reverse"],[data-id="land"],[data-id="compare"],[data-id="quality"],[data-id="repeat"]):not(.is-wide) .exhibit{
+  zoom:.64!important;width:100%!important;height:auto!important;
+  @media(max-width:365px){zoom:.58!important}
+  & .pick{display:inline-flex;gap:5px;max-width:100%;height:auto;min-height:62px;flex-wrap:wrap}
+  & :is(.split,.stack,.mn-book) .pick button{flex:auto;min-height:52px;padding:0 14px;font-size:22px!important}
+  & .split .evidence p{font-size:25px!important}
+  & .split .evidence h4{font-size:28px}
+  & .split :is(.caption,.eyeline){font-size:22px!important}
+  & .mn-book,& .mn-book .mn-split{height:auto}
+  & .mn-book .mn-split{grid-template-columns:minmax(0,1fr)!important;gap:34px}
+  & .mn-book .mn-split>*{min-width:0}
+  & .mn-book .mn-field{padding:24px 22px!important}
+  & .mn-book .mn-controls{flex-direction:column;align-items:stretch;gap:13px;padding-bottom:22px}
+  & .mn-book .mn-ctl,& .mn-book .mn-between{flex-wrap:wrap;gap:6px 12px}
+  & .mn-book .mn-ctl>span{color:var(--ink)}
+  & .mn-book .mn-tenor b{font-size:39px}
+  & .mn-book .mn-hero{font-size:70px!important;white-space:normal}
+  & .mn-book .mn-copy,& .mn-book .mn-focus{font-size:25px}
+  & .mn-book .mn-comp{grid-template-columns:minmax(0,1fr) 110px 110px;gap:12px;padding:14px 0;font-size:23px}
+  & .mn-book .mn-wafer{gap:8px}
+  & .mn-book .mn-wafer span{gap:2px}
+  & .mn-book .mn-ret{grid-template-columns:72px minmax(0,1fr) 145px;gap:8px;padding:12px;min-height:73px;font-size:25px}
+  & .mn-book .mn-water-bar b{font-size:28px;padding:0 3px}
+  & .mn-book .mn-water-tags{font-size:21px}
+  & .mn-book .mn-table{grid-template-columns:126px minmax(0,1fr);gap:12px}
+  & .mn-book .mn-table>span{grid-column:1/-1}
+  & .mn-book .mn-table>strong:first-child{font-size:31px}
+  & .mn-book .mn-slope{margin-bottom:0}
+  & .mn-book .mn-gap{margin-top:20px}
+  &>.stack{height:auto!important;gap:20px!important}
+  &>.stack>div:first-child{display:flex!important;align-items:stretch!important;flex-direction:column;gap:18px!important}
+  & table.plain,& table.plain :is(tbody,tr,td,th){display:block;width:100%;border:none;padding:0}
+  & table.plain colgroup{display:none}
+  & table.plain thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  & table.plain tbody tr{padding:22px 0;border-top:1px solid var(--line-2)}
+  & table.plain tbody th{font-size:28px;color:var(--brand-ink);margin-bottom:9px}
+  & table.plain tbody td{font-size:25px;line-height:1.38}
+  & table.plain td+td{margin-top:10px;color:var(--ink-2)}
+  & .photo{height:auto}
+  & .photo img{max-height:none;height:auto;width:100%;clip-path:inset(8% 0 0 0 round 10px);margin-top:0}
+  & .photo figcaption{font-size:21px;line-height:1.4}
+  & .reading{font-size:24px}
+  &>.split{gap:32px}
+  &>.split>*{max-width:none}
+  &>.split>div>div:first-child{flex-wrap:wrap;gap:12px}
+  &>.split .caption{font-size:22px;justify-content:space-between;gap:10px!important}
+  &>.split .metric{font-size:61px!important}
+ }
+ .slide[data-id="repeat"]:not(.is-wide) .exhibit .split span[style*="width:15%"]{font-size:21px}
+ .slide[data-id="compare"]:not(.is-wide) .exhibit td+td:before{content:"Cost to measure";font-weight:650;display:block}
+ html[lang="zh"] .slide[data-id="compare"]:not(.is-wide) .exhibit td+td:before{content:"比较成本　"}
+ html[lang="ja"] .slide[data-id="compare"]:not(.is-wide) .exhibit td+td:before{content:"比較する費用　"}
+ .slide[data-id="quality"]:not(.is-wide) .exhibit td+td:before{content:"Evidence";font-weight:650;display:block}
+ html[lang="zh"] .slide[data-id="quality"]:not(.is-wide) .exhibit td+td:before{content:"核对依据　"}
+ html[lang="ja"] .slide[data-id="quality"]:not(.is-wide) .exhibit td+td:before{content:"確認資料　"}
+}
