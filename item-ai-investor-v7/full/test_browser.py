@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page.goto((HERE/'index.html').as_uri())
     def select(key):
         page.locator(f'[data-topic="{key}"]').click()
-        if key in ['09','13','14','team']:
+        if key in ['09','14','team']:
             assert page.locator('iframe:visible').count()==0
             assert not page.locator('#scene-print').is_enabled()
             return
@@ -30,7 +30,7 @@ with sync_playwright() as p:
         assert button.evaluate('(e)=>e===document.activeElement')
     assert page.locator('html').get_attribute('lang')=='en'
     # Every fixed component really renders and translates through its own controls.
-    for key in ['01','02','03','04','06','07','08','11','12']:
+    for key in ['01','02','03','04','06','07','08','11','12','13']:
         frame=select(key)
         english=frame.locator('h1').first.inner_text()
         for lang in ['zh','ja','en']:
@@ -76,21 +76,40 @@ with sync_playwright() as p:
     assert frame.locator('#step-status').inner_text()==paused
     frame.locator('#play').click();select('01');page.wait_for_timeout(2700)
     assert frame.locator('#step-status').inner_text()==paused
+    # Reviewed recovery excerpt stays distinct from the independent simulation.
+    frame=select('13')
+    frame.locator('[data-action="next"]').focus();page.keyboard.press('Enter')
+    assert '2/3' in frame.locator('[data-status]').inner_text()
+    keyboard_language('en')
+    assert '2/3' in frame.locator('[data-status]').inner_text()
+    frame.locator('[data-action="play"]').click()
+    keyboard_language('ja')
+    paused=frame.locator('[data-status]').inner_text();page.wait_for_timeout(2700)
+    assert frame.locator('[data-status]').inner_text()==paused
+    frame.locator('[data-field="device"]').select_option('executed')
+    frame.locator('[data-field="receipt"]').select_option('available')
+    frame.locator('[data-action="evaluate"]').click()
+    result=frame.locator('[data-proposal]').inner_text()
+    select('01');frame=select('13')
+    assert frame.locator('[data-field="device"]').input_value()=='executed'
+    assert frame.locator('[data-proposal]').inner_text()==result
+    frame.locator('[data-field="receipt"]').select_option('missing')
+    assert frame.locator('[data-proposal]').inner_text()!=result
     # Reduced motion in the embedded documents: no autoplay, manual steps remain.
     page.emulate_media(reduced_motion='reduce')
-    for key,play in [('01','#play'),('03','#arn-play'),('07','#release-play'),('12','#play')]:
+    for key,play in [('01','#play'),('03','#arn-play'),('07','#release-play'),('12','#play'),('13','[data-action="play"]')]:
         frame=select(key);assert frame.locator(play).is_disabled(),key
     frame=select('08');frame.locator('#play').click();step=frame.locator('#step').inner_text();page.wait_for_timeout(2600);assert frame.locator('#step').inner_text()==step
     frame=select('12');frame.locator('#next').click()
     assert '3 / 4' in frame.locator('#step-status').inner_text()
-    for key in ['09','13','14','team']:select(key)
+    for key in ['09','14','team']:select(key)
     # Mobile and projection layouts, in all three languages, including embedded cases.
     for lang in ['en','zh','ja']:
         keyboard_language(lang)
         for width in [375,1920]:
             page.set_viewport_size({'width':width,'height':1080})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            for key in ['01','03','07','12']:
+            for key in ['01','03','07','12','13']:
                 frame=select(key)
                 assert frame.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width,key)
     page.set_viewport_size({'width':1440,'height':1100})
@@ -118,11 +137,11 @@ with sync_playwright() as p:
     # Read the payload, not merely visible text, for external resources / source drift.
     payload=page.locator('#bundle').text_content()
     data=json.loads(payload)
-    assert len(data['manifest'])==36
+    assert len(data['manifest'])==39
     for scene in data['scenes'].values():
         assert '<script src=' not in scene['html']
         assert '<link rel="stylesheet"' not in scene['html']
     assert not network, network
     assert not errors, errors
-    print('PASS: 9 scenes x 3 languages; 2 complete paths; dependent invalidation; keyboard; pause/replay; reduced motion; 375/1920 layouts; print PDFs; 0 network requests; 0 browser errors')
+    print('PASS: 10 scenes x 3 languages; 2 complete paths; dependent invalidation; keyboard; pause/replay; reduced motion; 375/1920 layouts; print PDFs; 0 network requests; 0 browser errors')
     browser.close()

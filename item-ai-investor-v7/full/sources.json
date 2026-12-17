@@ -178,5 +178,20 @@
     "path": "v7/scenes/12-returns/preview.js",
     "commit": "fc944c04bba6000a747f8bc89943cf95e347f792",
     "sha256": "e4e44fec20d8e9ca5d34d3f5c6bb6a0e463bf22143e86b69db181d3a63a17108"
+  },
+  {
+    "path": "v7/scenes/13-recovery/index.html",
+    "commit": "f27ddb0835fb9b964e1593cafaaeaa9389e245c0",
+    "sha256": "b009cbb758804907cf286d960825eecd898e1b269b752afa4f3e815a679b592d"
+  },
+  {
+    "path": "v7/scenes/13-recovery/scene.css",
+    "commit": "f27ddb0835fb9b964e1593cafaaeaa9389e245c0",
+    "sha256": "bbe23ee7db9da5326a833d2a7d176e91fb9804370fc83ae1f9b961b2263bad40"
+  },
+  {
+    "path": "v7/scenes/13-recovery/scene.js",
+    "commit": "f27ddb0835fb9b964e1593cafaaeaa9389e245c0",
+    "sha256": "b55be6706a850664bdf50d6833934a87b1982f233b9c070e03c82d703a7ad547"
   }
 ]

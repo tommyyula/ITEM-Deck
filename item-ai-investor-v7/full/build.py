@@ -17,6 +17,7 @@ SOURCES = [
  ('08','08-activation','21c1cde6046e24a5386afbf1c516cc75d23d58ef'),
  ('11','11-vendors','0bf46ae84e2c299e943ec5dbca6cd5822c2e62e1'),
  ('12','12-returns','fc944c04bba6000a747f8bc89943cf95e347f792'),
+ ('13','13-recovery','f27ddb0835fb9b964e1593cafaaeaa9389e245c0'),
 ]
 def read(sha,path):
     return subprocess.check_output(['git','show',f'{sha}:{path}']).decode()
