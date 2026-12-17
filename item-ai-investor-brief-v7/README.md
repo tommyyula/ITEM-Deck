@@ -30,13 +30,18 @@ With Playwright and Google Chrome already installed:
 
 ```sh
 BRIEF_ARTIFACTS=./brief-evidence NODE_PATH=/path/to/node_modules node item-ai-investor-brief-v7/test.cjs
+BRIEF_ARTIFACTS=./keyboard-evidence NODE_PATH=/path/to/node_modules node item-ai-investor-brief-v7/keyboard-test.cjs
 git diff --check
 ```
 
 The test copies only the HTML into an isolated directory and opens it using `file://` with the browser context offline. It checks all nine actual embedded previews, all three languages, cross-frame language updates, preserved return assumptions, model-derived thresholds, real timed playback/pause/replay, keyboard activation/navigation, reduced motion, 375px and 390px mobile overflow across all languages and sections in the shell and every scene, three A4 PDFs, retell download, and zero HTTP requests or JavaScript errors. It records browser artifacts outside the source when `BRIEF_ARTIFACTS` is set.
 
+`keyboard-test.cjs` additionally requires Playwright Firefox. Set `FIREFOX_EXECUTABLE` if using an existing installation outside Playwright's default location. It uses browser keyboard events for navigation and activation, with JavaScript only reading state and recording native change events. Both engines and all three languages cover four contents targets, the next Tab and Enter, another Tab into the expanded case or retell form, header language activation on a fresh cover page, and direct deep links. It also verifies that the native section selector retains focus; Firefox End must produce a trusted change to the last section. Chrome End without a change event is explicitly not selection evidence. The original Space, ArrowDown, Enter sequence also failed in a minimal native select and remains an input-path limitation.
+
+Contents navigation and deep links hand focus to the destination section, so the next Tab reaches its first available control. Header controls retain focus when routing from the section selector. Initial cover loading retains the usual document Tab order.
+
 ## Verification result and limits
 
-Local Chrome checks passed. Three language PDFs each contain 14 pages. Desktop, mobile and return-page print renders were visually inspected. A 1920 × 1080 viewport is the projection proxy; no physical projector or printer has been tested. Other browser engines and assistive-technology combinations have not been tested. First-reader timing and comprehension remain untested.
+Local Chrome checks passed. The original three language PDF samples each contain 14 pages. Desktop, mobile and return-page print renders were visually inspected. A 1920 × 1080 viewport is the projection proxy; no physical projector or printer has been tested. Firefox keyboard routing is covered by the separate regression; its full layout/printing matrix, WebKit, assistive technology and system-level keyboard input remain untested. First-reader timing and comprehension remain untested.
 
-Two distinct integration repairs fixed numeric scene IDs used as CSS selectors and the navigation select’s intrinsic mobile width. The latter reproduced the reported 390px viewport / 417px document width; the select now respects available width. Browser setup corrections selected installed Chrome and resolved the artifact path before opening the file. No claim of upstream product defects is made. Full-deck assembly, independent review of this head, CI and owner acceptance are separate remaining checks.
+Integration repairs fixed numeric scene IDs used as CSS selectors, the navigation select’s intrinsic mobile width, and Firefox's contents-navigation Tab origin after links were rebuilt. The width repair reproduced the reported 390px viewport / 417px document width; the select now respects available width. Browser setup corrections selected installed Chrome and resolved the artifact path before opening the file. Full-deck assembly, independent review of this head, CI and owner acceptance are separate remaining checks.

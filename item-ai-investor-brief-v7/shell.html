@@ -48,7 +48,17 @@ window.briefSetLanguage=l=>{if(syncing||l===lang)return;lang=l;render();history.
 function mount(id){const d=document.getElementById(id).querySelector('details');if(d.querySelector('iframe'))return;const f=document.createElement('iframe');f.title=id+' · '+tr(text.open);f.srcdoc=sources[id].html.replace('</body>','<script>('+adapter.toString()+')();<'+ '/script></body>');d.append(f)}
 function pauseFrame(f){if(f?.contentWindow?.briefPause)f.contentWindow.briefPause()}
 function go(i){idx=Math.max(0,Math.min(cards.length-1,i));location.hash=lang+'/'+cards[idx].id;document.getElementById(cards[idx].id).scrollIntoView()}
-function route(){const [l,id]=location.hash.slice(1).split('/');if(['en','zh','ja'].includes(l))lang=l;const n=cards.findIndex(c=>c.id===id);if(n>=0)idx=n;render();if(id)document.getElementById(cards[idx].id).scrollIntoView()}
+function route(event){
+ const keepHeaderFocus=document.activeElement.closest('header');
+ const [l,id]=location.hash.slice(1).split('/');
+ if(['en','zh','ja'].includes(l))lang=l;
+ const n=cards.findIndex(c=>c.id===id);if(n>=0)idx=n;
+ render();
+ if(id){
+  const target=document.getElementById(cards[idx].id);target.scrollIntoView();
+  if(!keepHeaderFocus&&(event||id!=='cover')){target.tabIndex=-1;target.focus({preventScroll:true})}
+ }
+}
 let running=false,seconds=0;setInterval(()=>{if(running){seconds++;document.querySelector('#timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}},1000);
 function saveRecord(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Internal timer, not first-reader evidence: '+seconds+' seconds\n'+document.querySelector('#record').value],{type:'text/plain;charset=utf-8'}));a.download='ITEM-retell-record.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 window.addEventListener('hashchange',route);document.querySelectorAll('header [data-lang]').forEach(b=>b.onclick=()=>window.briefSetLanguage(b.dataset.lang));document.querySelector('#jump').onchange=e=>go(cards.findIndex(c=>c.id===e.target.value));document.querySelector('#print').onclick=()=>window.print();window.addEventListener('beforeprint',()=>{running=false;document.querySelectorAll('iframe').forEach(pauseFrame)});
