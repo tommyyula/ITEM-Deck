@@ -1076,6 +1076,9 @@ html:not([lang=en]) .film h2{letter-spacing:-.03em}
  .slide>.hdr h2{margin-top:20px}
 }
 
+.receipt-check .pick button{padding:0 13px}
+.receipt-check small{margin-top:10px;font-size:19px;line-height:1.2}
+
 </style>
 <style>
 @keyframes invFlow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -2279,17 +2282,20 @@ function shipping(id,sim){
  sim+t('. Both pages share this payment. Changing it invalidates any earlier confirmation.','。本页和下一页共用同一笔付款，改动后原有回执失效。','。次ページと同じ入金を使用し、金額を変えると前回の確認は無効になります。'),
  t('The $10,000 receipt pays $6,000 on A and $4,000 on B. A row count cannot tell us whether an order is paid.','收款 10,000 美元，A 核销 6,000，B 核销 4,000。判断是否结清必须核对分摊关系。','1万ドルの入金を A に6千ドル、B に4千ドル充当します。明細の件数だけでは完済かどうかは分かりません。'))
  }
- const n=currentStep(id),permit=S.permit??1,hold=S.hold??0,ready=S.ready??1,time=S.time??1,ack=S.ack??0;
+ const n=currentStep(id),permit=S.permit??1,hold=S.hold??0,ready=S.ready??1,time=S.time??1;
+ const receipt=releaseReceipt(S.ack??0),ack=receipt.valid;
+ const receiptError=receipt.reason==='expired'?t('Receipt expired. Obtain a fresh warehouse confirmation.','回执已过期，需要重新取得仓库确认。','確認記録の期限切れ。倉庫で再確認が必要です。'):receipt.reason==='order'?t('Receipt belongs to another order. This request is not confirmed.','回执属于另一订单，本次请求尚未确认。','別の注文の確認記録です。今回の依頼は未確認です。'):t('Request accepted. Check the warehouse record before confirming release.','请求已受理。尚未拿到仓库回执，不能确认放行。','依頼を受理。倉庫の記録と照合するまで出荷許可を確定できません。');
  const denied=verified!==1?0:!paid?1:(!permit||hold)?2:!ready?3:!time?4:5;
  const cap=Math.min(denied,n);
- const desc=[unauth,t('$1,000 remains unpaid. Keep the order on hold.','$1,000 尚未结清，保留订单冻结。','残額は1,000ドル。出荷保留を継続します。'),!permit?t('A supervisor must approve release.','缺少权限，交主管审批。','責任者の承認が必要です。'):t('Another hold is active. Ask the order owner.','仍有其他冻结，请订单负责人复核。','別の保留があります。注文担当者に確認します。'),t('Wait for the warehouse to confirm picking.','货未备齐，等待仓库确认拣货完成。','倉庫からのピッキング完了報告を待ちます。'),t('The cut-off passed. Book another pickup.','已过截单时间，重新预约提货。','締切を過ぎました。集荷を再予約します。'),ack?t('The warehouse confirmed this release. Delivery is still ahead.','仓库已回读确认本次放行，尚未确认送达。','今回の出荷許可を倉庫で確認。配達は未確認です。'):t('Request accepted. Check the warehouse record before confirming release.','请求已受理。尚未拿到仓库回执，不能确认放行。','依頼を受理。倉庫の記録と照合するまで出荷許可を確定できません。')];
+ const desc=[unauth,t('$1,000 remains unpaid. Keep the order on hold.','$1,000 尚未结清，保留订单冻结。','残額は1,000ドル。出荷保留を継続します。'),!permit?t('A supervisor must approve release.','缺少权限，交主管审批。','責任者の承認が必要です。'):t('Another hold is active. Ask the order owner.','仍有其他冻结，请订单负责人复核。','別の保留があります。注文担当者に確認します。'),t('Wait for the warehouse to confirm picking.','货未备齐，等待仓库确认拣货完成。','倉庫からのピッキング完了報告を待ちます。'),t('The cut-off passed. Book another pickup.','已过截单时间，重新预约提货。','締切を過ぎました。集荷を再予約します。'),ack?t('The warehouse confirmed this release. Delivery is still ahead.','仓库已回读确认本次放行，尚未确认送达。','今回の出荷許可を倉庫で確認。配達は未確認です。'):receiptError];
  const checks=[t('Service desk','客服','窓口'),t('Finance','财务','経理'),t('Order','订单','受注'),t('Warehouse','仓库','倉庫'),t('Transport','运输','輸送')];
  const widgets=[identity,moneyPick,pick('permit',[t('No authority','无权限','権限なし'),t('Authorized','有权限','権限あり')],permit)+pick('hold',[t('No other hold','无其他冻结','他の保留なし'),t('Other hold','另有冻结','他の保留あり')],hold),pick('ready',[t('Not ready','未备齐','準備中'),t('Ready','已备齐','準備済み')],ready),pick('time',[t('Too late','已过截止','締切後'),t('In time','未到截止','締切前')],time)];
  return page(t('“We paid. Can our order go out today?”','“已经付款，今天能发货吗？”','「入金済みです。今日出荷できますか？」'),
  t('Customer service needs five systems to answer one question. Change the amount or any release condition to see where the order stops.','客服要回答这一句话，需要核对五个系统。改变收款金额或放行条件，看订单会在哪一步停下。','回答には五つのシステムの確認が必要です。入金額や許可条件を変えると、注文が止まる場所が変わります。'),
  split(`<div class="checks">${checks.map((x,j)=>`<div class="check-line ${j===cap?'live':''} ${j>cap?'waiting':''}"><b>0${j+1}</b><strong>${x}</strong><div>${widgets[j]}</div></div>`).join('')}</div>`,
  stack(line(sim),`<div><div class="metric" style="font-size:68px">${denied===0?'—':n===0?'01 / 05':!paid?'$1,000':t('Paid in full','已付清','入金済み')}</div><h3>${n<denied&&n<4?checks[n]:denied<5?[t('Confirm the caller','先核实身份','本人を確認'),t('Keep the hold','保留冻结','保留を継続'),t('Approval required','需要审批','承認が必要'),t('Picking incomplete','货物未备齐','準備中'),t('Reschedule pickup','重新预约提货','集荷を再予約')][denied]:ack?t('Release verified','已核验放行','許可を確認'):t('Awaiting confirmation','待核验','確認待ち')}</h3><p>${n<denied&&n<4?[t('Identity and order match.','身份与订单匹配。','本人と注文が一致。'),t('Both invoices are settled.','已结清两张发票。','請求書2枚とも入金済み。'),t('The operator may request release.','操作员可申请放行。','担当者は許可を依頼できます。'),t('Picking is complete.','拣货完成。','ピッキング完了。')][n]:desc[denied]}</p></div>`,
- denied===5&&n===4?pick('ack',[t('Request only','仅请求成功','依頼受理'),t('Receipt matched','回执相符','記録と一致')],ack):`<small>${denied===1?t('Invoice A received $6,000. Invoice B received $4,000 of $5,000.','A 收到 $6,000。B 应收 $5,000，实收 $4,000。','A は6,000ドル、B は5,000ドルのうち4,000ドルを受領。'):t('Each new decision requires its own confirmation.','每次决策都要重新核对回执。','判断のたびに照合が必要です。')}</small>`,controls(id)),'920px 1fr',80),
+ denied===5&&n===4?`<div class="receipt-check">${pick('ack',[t('Request only','仅请求','依頼のみ'),t('Matched','相符','一致'),t('Expired','已过期','期限切れ'),t('Wrong order','订单不符','別の注文')],S.ack??0)}
+ <small>${S.ack?t('Order A · Receipt for ','请求订单 A · 回执订单 ','注文 A · 確認記録の注文 ')+receipt.record.orderId.slice(-1)+'　 /　'+t('Checked','核验','照合')+' 10:00 · '+t('Valid until','有效至','有効期限')+' '+receipt.record.expiresAt.slice(11,16)+' UTC':t('Order A · No warehouse receipt yet.','订单 A · 尚未收到仓库回执。','注文 A · 倉庫の確認記録は未着です。')}</small></div>`:`<small>${denied===1?t('Invoice A received $6,000. Invoice B received $4,000 of $5,000.','A 收到 $6,000。B 应收 $5,000，实收 $4,000。','A は6,000ドル、B は5,000ドルのうち4,000ドルを受領。'):t('Each new decision requires its own confirmation.','每次决策都要重新核对回执。','判断のたびに照合が必要です。')}</small>`,controls(id)),'920px 1fr',80),
  sim+t('. The five systems are shown together to illustrate the decision. No live transaction occurs.','。五系统串联为流程演示，不连接生产系统，不发起真实交易。','。五つのシステムを組み合わせた例です。実際の取引は行いません。'),
  t('A payment can clear a financial hold. It cannot give someone permission to ship, restore a missed pickup or supply a warehouse receipt.','收款可以解除财务方面的限制。它不能赋予放行权限，不能挽回错过的班次，也不能代替仓库确认。','入金で支払い条件を満たしても、実行権限、集荷時間、倉庫での確認が別途必要です。'))
 }
@@ -2410,6 +2416,16 @@ function historyExhibit(){
   callout(t('The next question is whether an agent can explain an exception using only the access a customer grants.','下一步要验证，Agent 能否仅凭客户允许读取的记录，把异常原因讲清楚。','次の課題は、顧客が許可した記録だけでエージェントが例外の理由を説明できるかです。'))),'54% 1fr',85),
  t('ITEM DI release notes, December 2025 and January 2026. These integrations predate the new AI OS tests.','依据 2025 年 12 月和 2026 年 1 月的 ITEM DI 发布记录。已发布的是接口能力，新版 AI OS 另行测试。','ITEM DI の2025年12月・2026年1月リリース情報。連携機能の提供と新 AI OS の検証は別のものです。'),
  t('A record that moves between systems can be checked against its source. A separate permission is required to let an agent change that record.','跨系统记录可以和原始凭据核对。让 Agent 修改业务记录，还要单独取得授权。','システム間の記録は元データと照合できます。エージェントによる更新には別途権限が必要です。'))
+}
+
+function releaseReceipt(mode){
+ const request={orderId:'ORDER-EXAMPLE-A',requestId:'REQ-EXAMPLE-01'};
+ const checkedAt='2026-12-01T10:00:00Z';
+ const record={...request,expiresAt:'2026-12-01T10:05:00Z'};
+ if(mode===2)record.expiresAt='2026-12-01T09:59:00Z';
+ if(mode===3)record.orderId='ORDER-EXAMPLE-B';
+ const reason=mode===0?'missing':record.orderId!==request.orderId?'order':Date.parse(record.expiresAt)<=Date.parse(checkedAt)?'expired':null;
+ return {valid:reason===null,reason,record,request,checkedAt};
 }
 
 </script>

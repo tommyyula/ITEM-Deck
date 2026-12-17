@@ -108,6 +108,26 @@ async function survey(browser,name){
     assert.deepEqual(motion,snapshots.en);
     assert.deepEqual(errors,[]);
     console.log(name,Object.keys(motion).length,'stories,',Object.values(motion).flat().length,'animated states. All timeline steps and sources passed in EN, ZH and JA.');
+    for(const [li,l] of langs.entries()){
+      await page.goto(pathToFileURL(source?path.resolve(__dirname,editions[name][0]):path.resolve(__dirname,'..',editions[name][1],'index.html')).href+'?lang='+l+'#release');
+      const choose=(key,n)=>page.locator('.on [data-key="'+key+'"][data-i="'+n+'"]').click();
+      await choose('paid',1);
+      const verdict=()=>page.locator('.on h3').innerText();
+      const success=['Release verified','已核验放行','許可を確認'][li];
+      for(const [n,msg] of [[2,['expired','已过期','期限切れ'][li]],[3,['another order','另一订单','別の注文'][li]]]){
+        await choose('ack',1);
+        assert.equal(await verdict(),success);
+        await choose('ack',n);
+        assert.notEqual(await verdict(),success);
+        assert.ok((await page.locator('.on .stack p').innerText()).includes(msg));
+        const fit=await page.evaluate(()=>document.querySelector('.on .receipt-check').getBoundingClientRect().bottom<document.querySelector('.on .outcome').getBoundingClientRect().top);
+        assert.ok(fit,'Receipt controls touch the source note');
+      }
+      await choose('ack',1);
+      await choose('ready',0);await choose('ready',1);
+      assert.equal(await page.locator('.on [data-key=ack][aria-pressed=true]').getAttribute('data-i'),'0');
+    }
+    console.log(name,'rejected expired and wrong-order receipts in EN, ZH, JA.');
     return snapshots;
   }finally{await page.close()}
 }
