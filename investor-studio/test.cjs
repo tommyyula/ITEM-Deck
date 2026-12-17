@@ -5,7 +5,7 @@ const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const out=process.argv[2];
 if(out)fs.mkdirSync(out,{recursive:true});
-const editions={brief:'item-ai-investor-brief-v7',full:'item-ai-investor-v7/full'};
+const editions={brief:'item-ai-investor-brief-v7',full:'item-ai-investor-v7'};
 const snapshots={};
 async function test(browser,name,dir){
   const context=await browser.newContext({viewport:{width:1440,height:810},offline:true});
