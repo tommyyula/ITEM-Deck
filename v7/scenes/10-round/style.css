@@ -1,0 +1,55 @@
+:root { font-family: system-ui, -apple-system, sans-serif; color: #221333; background: #fff; font-size: 20px; line-height: 1.55; --purple: #542191; --pale: #f4eefb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { padding: 1rem 3vw; border-bottom: 2px solid #dacbe9; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+nav, .controls, form { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem; }
+button, select, input { font: inherit; border: 2px solid var(--purple); border-radius: .3rem; padding: .5rem .7rem; background: white; color: #31134e; max-width: 100%; }
+button { cursor: pointer; }
+button:hover, button[aria-pressed="true"] { background: var(--purple); color: white; }
+button:disabled { cursor: default; opacity: .65; }
+:focus-visible { outline: 4px solid #ae5800; outline-offset: 4px; }
+main { max-width: 1400px; margin: auto; padding: 2rem 4vw; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); letter-spacing: -.045em; line-height: 1.08; margin: .5rem 0 1.3rem; max-width: 1100px; }
+h2 { font-size: 1.65rem; line-height: 1.2; }
+h3 { font-size: 1.45rem; margin: .5rem 0; }
+p { margin: .65rem 0; }
+.eyebrow, .amount { color: var(--purple); font-weight: 750; }
+.intro { max-width: 1000px; font-size: 1.25rem; }
+section { margin-top: 2.5rem; }
+.terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.terms div { background: var(--pale); padding: 1rem; border-top: 4px solid var(--purple); }
+dt { font-size: .95rem; } dd { font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.3; margin: .5rem 0 0; color: var(--purple); font-weight: 750; }
+.formula { font-weight: 700; overflow-wrap: anywhere; }
+.evidence, footer { font-size: .9rem; color: #51425f; }
+.status { border-left: 4px solid var(--purple); padding-left: .7rem; }
+.status:empty { display: none; }
+#allocations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+article { border: 2px solid #dacbe9; border-radius: .5rem; padding: 1.2rem; }
+article[aria-current="step"] { border: 4px solid var(--purple); padding: calc(1.2rem - 2px); background: var(--pale); }
+.amount { font-size: 1.75rem; margin: .5rem 0; }
+.badge { display: inline-block; font-size: .85rem; border-bottom: 2px solid var(--purple); font-weight: 650; }
+article dl { margin-bottom: 0; } article dt { font-weight: 750; margin-top: 1rem; } article dd { color: inherit; font-size: 1rem; font-weight: 400; }
+.total { border-bottom: 3px solid var(--purple); padding: 1rem 0; font-weight: 750; }
+.closing { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.scenario { border-top: 2px solid #dacbe9; padding-top: 1rem; }
+form label { display: grid; gap: .4rem; }
+input { width: 14rem; }
+#error { color: #9d1822; font-weight: 650; }
+footer { border-top: 2px solid #dacbe9; margin-top: 2rem; padding-top: 1rem; }
+body[data-edition="brief"] .detail { display: none; }
+@media (max-width: 950px) { .terms { grid-template-columns: 1fr 1fr; } #allocations, .closing { grid-template-columns: 1fr; } header { align-items: start; flex-direction: column; } }
+@media (max-width: 420px) { :root { font-size: 18px; } .terms { grid-template-columns: 1fr; } }
+@media print {
+  :root { font-size: 12pt; line-height: 1.35; color: #000; }
+  header nav, .controls, .scenario, #motion-note, #step-status, footer p:last-child { display: none; }
+  main { padding: 0; max-width: none; } header { padding: 0; }
+  h1 { font-size: 28pt; } h2 { font-size: 18pt; } h3 { font-size: 16pt; }
+  .terms { grid-template-columns: repeat(4,1fr); } dd { font-size: 20pt; }
+  p { margin: 6pt 0; }
+  #allocations { display: block; } article { break-inside: avoid; margin-bottom: 10pt; padding: 8pt; }
+  article[aria-current="step"] { border: 2px solid #777; padding: 8pt; background: white; }
+  article dt { margin-top: 6pt; } article dl { margin-top: 6pt; } article dd { margin-top: 3pt; }
+  body[data-edition="brief"] .detail { display: block; }
+  .closing { display: block; } section { margin-top: 16pt; } .amount { font-size: 20pt; }
+  footer { margin-top: 8pt; padding-top: 6pt; break-inside: avoid; }
+}
