@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ITEM · Exit return sensitivity</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><span class="brand">ITEM</span><span data-copy="kicker"></span></header>
+<main>
+<div class="controls toolbar">
+<label><span data-copy="language"></span><select id="language"><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option></select></label>
+<label><span data-copy="edition"></span><select id="edition"><option value="full" data-copy="full"></option><option value="brief" data-copy="brief"></option></select></label>
+<button id="print" data-copy="print"></button></div>
+<h1 data-copy="title"></h1><p class="intro" data-copy="intro"></p>
+<p class="badge" data-copy="status"></p><p data-copy="source"></p>
+<section class="controls choices" aria-label="Scenario">
+<label><span data-copy="multiple"></span><select id="multiple"><option value="0.5">0.5×</option><option value="3">3×</option><option value="5" selected>5×</option><option value="10">10×</option></select></label>
+<label><span data-copy="capital"></span><select id="capital"><option value="base" data-copy="base"></option><option value="diluted" data-copy="diluted"></option></select></label>
+<label><span data-copy="years"></span><select id="years"><option value="5" data-copy="five"></option><option value="8" data-copy="eight"></option></select></label>
+<button id="reset" data-copy="reset"></button></section>
+<p id="revision" role="status"></p>
+<section class="hero" aria-labelledby="equity-label"><p id="equity-label" data-copy="equity"></p><output id="equity"></output><p id="active-scenario"></p><p data-copy="equityNote"></p></section>
+<div class="metrics"><section><h2 data-copy="stake"></h2><output id="stake"></output><p id="stake-basis"></p></section><section><h2 data-copy="proceeds"></h2><output id="proceeds"></output><p data-copy="gross"></p></section><section><h2 data-copy="annualized"></h2><output id="annualized"></output><p id="annual-basis"></p></section></div>
+<section class="warning"><h2 data-copy="riskTitle"></h2><p data-copy="risk"></p></section>
+<section class="detail"><h2 data-copy="comparison"></h2><div class="table-wrap"><table><thead><tr><th data-copy="multiple"></th><th data-copy="base"></th><th data-copy="diluted"></th></tr></thead><tbody id="comparison"></tbody></table></div><p data-copy="tableNote"></p></section>
+<section><h2 data-copy="walkthrough"></h2><div class="controls playback"><button id="play" data-copy="play"></button><button id="pause" data-copy="pause"></button><button id="replay" data-copy="replay"></button><button id="previous" data-copy="previous"></button><button id="next" data-copy="next"></button></div><p id="motion-note"></p><p id="step-status" role="status"></p><ol id="steps"></ol></section>
+<section class="detail"><h2 data-copy="methodTitle"></h2><p data-copy="method"></p><p data-copy="dilutionMath"></p><p data-copy="timeMath"></p></section>
+<section><h2 data-copy="limitsTitle"></h2><p data-copy="limits"></p><p data-copy="technology"></p></section>
+<p class="controls" data-copy="keys"></p>
+</main><footer>ITEM · 12 / <span data-copy="status"></span></footer>
+<script src="upstream-round.js"></script><script src="returns.js"></script><script src="preview.js"></script>
+</body></html>
