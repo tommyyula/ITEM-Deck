@@ -1,0 +1,210 @@
+.recovery {
+  --ink: #241139;
+  --purple: #542295;
+  --light: #f4eefb;
+  font:
+    20px/1.55 system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  max-width: 1200px;
+  margin: auto;
+  padding: 32px;
+  box-sizing: border-box;
+}
+.recovery * {
+  box-sizing: border-box;
+}
+.recovery h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.08;
+  max-width: 1000px;
+  margin: 22px 0;
+}
+.recovery h2 {
+  font-size: 30px;
+  line-height: 1.25;
+}
+.recovery h3 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+.recovery p {
+  margin: 12px 0;
+}
+.recovery .eyebrow {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--purple);
+}
+.recovery .toolbar,
+.recovery .controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.recovery .toolbar {
+  justify-content: space-between;
+  border-bottom: 2px solid var(--purple);
+  padding-bottom: 18px;
+}
+.recovery button,
+.recovery select {
+  font: inherit;
+  min-height: 48px;
+  border: 2px solid var(--purple);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.recovery button[aria-pressed="true"],
+.recovery .primary {
+  color: white;
+  background: var(--purple);
+}
+.recovery button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.recovery :focus-visible {
+  outline: 4px solid #a53b00;
+  outline-offset: 4px;
+}
+.recovery section {
+  margin: 32px 0;
+  padding: 26px;
+  border: 2px solid #d5c4ea;
+  border-radius: 16px;
+}
+.recovery .tag {
+  display: inline-block;
+  font-weight: 750;
+  font-size: 16px;
+  padding: 4px 10px;
+  border: 1px solid var(--purple);
+  border-radius: 5px;
+  color: var(--purple);
+  background: var(--light);
+}
+.recovery .source {
+  font-size: 17px;
+  color: #51435f;
+}
+.recovery ol {
+  padding-left: 30px;
+}
+.recovery li {
+  padding: 8px 12px;
+  border-left: 4px solid #d5c4ea;
+  margin: 8px 0;
+}
+.recovery li.current {
+  border-color: var(--purple);
+  background: var(--light);
+  font-weight: 700;
+}
+.recovery .result {
+  border-left: 6px solid var(--purple);
+  padding: 16px 22px;
+  background: var(--light);
+  margin-top: 20px;
+}
+.recovery .grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.recovery label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.recovery select {
+  width: 100%;
+  min-width: 0;
+}
+.recovery .impact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.recovery .impact p {
+  border-top: 3px solid var(--purple);
+  padding-top: 12px;
+}
+.recovery footer {
+  font-size: 17px;
+  border-top: 2px solid var(--purple);
+  padding-top: 20px;
+}
+.recovery .print-only {
+  display: none;
+}
+@media (max-width: 680px) {
+  .recovery {
+    padding: 18px;
+    font-size: 19px;
+  }
+  .recovery section {
+    padding: 18px;
+  }
+  .recovery .grid,
+  .recovery .impact {
+    grid-template-columns: 1fr;
+  }
+  .recovery button,
+  .recovery select {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recovery * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  .recovery {
+    font-size: 12pt;
+    max-width: none;
+    padding: 0;
+    color: #000;
+  }
+  .recovery h1 {
+    font-size: 27pt;
+  }
+  .recovery h2 {
+    font-size: 19pt;
+  }
+  .recovery section {
+    break-inside: avoid;
+    margin: 15px 0;
+    padding: 14px;
+  }
+  .recovery .controls,
+  .recovery [data-action],
+  .recovery .grid,
+  .recovery [data-status],
+  .recovery [data-dock-result] {
+    display: none;
+  }
+  .recovery .print-only {
+    display: block;
+  }
+  .recovery .source {
+    font-size: 10pt;
+  }
+  .recovery footer {
+    font-size: 10pt;
+  }
+  .recovery .tag,
+  .recovery .result {
+    color: #000;
+    background: #fff;
+    border-color: #000;
+  }
+}
